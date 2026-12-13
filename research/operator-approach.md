@@ -308,17 +308,22 @@ open problem.]**
 
 ## 6. Lean component
 
-Finite-dimensional toy model in core Lean (no Mathlib), at
-`research/lean/`: reflection/complementary operator on functions on a
-finite index set, self-adjointness of the bilinear form
-$B(f,g)=\sum_a f(a)g(\bar a)$, quadratic-form identity
-$\sum_a w(a)w(\bar a)=B(w,w)$, odd projection $P=(I-C)/2$ idempotent and
-self-adjoint over $\mathbb Q$, and Cauchy–Schwarz
-$B(f,g)^2\le(\sum f^2)(\sum g^2)$ — the finite analogue of
-$|\langle T_Nv_N,v_N\rangle|\le\|T_N\|\|v_N\|^2$, showing exactly where
-the lossy step sits. Clean build, no sorry. Details and theorem list in
-`research/lean/README.md`. **[PROVED, kernel-checked; toy model only —
-no analytic content claimed.]**
+Finite-dimensional toy model in core Lean 4.36 (no Mathlib), at
+`research/lean/ToyOperator.lean` (653 lines, 61 theorems, parent-verified
+`lean ToyOperator.lean` exit 0, axioms only
+propext/Classical.choice/Quot.sound): vectors `Fin n → Rat`, complementary
+operator $(Cf)(i)=f(i.\mathrm{rev})$, bilinear form
+$B(f,g)=\sum_i f(i)g(i.\mathrm{rev})$. Proved: `cauchy_schwarz`,
+`C_involutive`, `dot_C_left` (self-adjointness), `B_symm`, `normSq_C`
+(isometry), `B_sq_le` ($B(f,g)^2\le\|f\|^2\|g\|^2$, the finite analogue of
+$|\langle T_Nv_N,v_N\rangle|\le\|T_N\|\|v_N\|^2$ and exactly where the
+lossy step sits), `quadForm_eq_sum`, odd projection $P=(I-C)/2$
+idempotent and self-adjoint, `normSq_decomp`, and
+`diagonal_sub_quadForm`: $\|f\|^2-B(f,f)=2\|Pf\|^2\ge0$, the finite shadow
+of $\mathcal G=\mathcal D-\mathcal P$. Honest limit, stated in
+`research/lean/README.md`: here $\|C\|=1$ trivially (coordinate
+permutation), which is precisely the step that is open analytically.
+**[PROVED, kernel-checked; toy model only — no analytic content claimed.]**
 
 ## 7. Claim-strength ledger
 

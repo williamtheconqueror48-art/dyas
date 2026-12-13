@@ -1,0 +1,6 @@
+name = "dyas-research"
+version = "0.1.0"
+defaultTargets = ["DyasResearch"]
+
+[[lean_lib]]
+name = "DyasResearch"
