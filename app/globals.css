@@ -96,3 +96,20 @@ table.account th { font-family: var(--sans); font-size: 12px; letter-spacing: .1
 footer.site { border-top: 1px solid var(--hairline); margin-top: 80px; padding: 30px 0 46px; }
 footer.site .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
 footer.site p { margin: 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
+
+/* Calculator */
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 30px; }
+.hero-cta span { color: rgba(242,234,216,.75); font-size: 16px; max-width: 52ch; }
+.hero-go { text-decoration: none; background: var(--gold-bright); border-color: var(--gold-bright); color: var(--board); }
+.calc-row { align-items: start; }
+.calc-label { flex: 1 1 520px; }
+.calc-label textarea {
+  font-family: var(--mono); font-size: 16px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--hairline); border-radius: 0; padding: 10px 12px; width: 100%;
+  resize: vertical; word-break: break-all;
+}
+.calc-pair { font-size: clamp(19px, 2.6vw, 30px); line-height: 1.45; word-break: break-all; white-space: pre-wrap; margin: 18px 0 6px; }
+.calc-bases { word-break: break-all; color: var(--muted); font-size: 13.5px; }
+.calc-snippet { max-height: 420px; overflow: auto; font-size: 13.5px; }
+.calc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+button.go:disabled, button.chip:disabled { opacity: .55; cursor: wait; }

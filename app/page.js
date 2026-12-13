@@ -1,6 +1,7 @@
 import generated from '../data/generated.json';
 import Comet from '../components/Comet.js';
 import Search from '../components/Search.js';
+import Calculator from '../components/Calculator.js';
 import { fmt } from '../lib/goldbach.js';
 
 const { summary, comet, records, analysis, leanStatus, isFallback } = generated;
@@ -71,6 +72,10 @@ export default function Page() {
             <Badge kind="PREDICTED" />, and only cited theorems and kernel-checked Lean get{' '}
             <Badge kind="PROVED" />. Nothing on this page upgrades one into another.
           </p>
+          <p className="hero-cta">
+            <a className="go hero-go" href="#calculator">Check any even number — calculator ↓</a>
+            <span>Arbitrary precision: type a 100-digit even integer, get its prime pair and a Lean certificate.</span>
+          </p>
           <Comet comet={comet} bound={bound || 100000} />
           <div className="numbers" style={{ borderColor: 'rgba(242,234,216,.25)' }}>
             <div>
@@ -102,6 +107,29 @@ export default function Page() {
         </div>
       </div>
 
+      {/* ---------- Calculator ---------- */}
+      <section className="block" id="calculator">
+        <div className="wrap">
+          <span className="label">Calculator · arbitrary precision · runs in your browser</span>
+          <h2>Type any even number. Check the conjecture on it.</h2>
+          <p>
+            Any even integer, up to 5,000 digits. The calculator searches odd primes p upward
+            from 3 and tests q = N − p with BigInt Miller–Rabin: <strong>deterministic</strong> and
+            exact below 3.317×10<sup>24</sup> (first 13 prime bases), Baillie–PSW plus recorded
+            random-base rounds beyond it, labelled <strong>probable prime</strong> with the
+            composite-pass probability stated. It returns the minimal prime, the search cost,
+            the Hardy–Littlewood prediction, and a Lean 4 certificate for that instance.
+          </p>
+          <p>
+            <strong>Checking an instance is not proving the conjecture.</strong> One N, however
+            large, is one case of infinitely many; binary Goldbach remains{' '}
+            <Badge kind="CONJECTURED" />. What the calculator certifies is exactly what it
+            shows — no more, and the labels say which.
+          </p>
+          <Calculator />
+        </div>
+      </section>
+
       {/* ---------- Search ---------- */}
       <section className="block" id="search">
         <div className="wrap">
@@ -110,8 +138,8 @@ export default function Page() {
           <p>
             A sieve up to n runs locally; every unordered partition p + q = n is listed, with the
             minimal prime and the Hardy–Littlewood prediction beside the true count. Capped at
-            n ≤ 10,000,000 so the answer stays instant — beyond that, the honest instruments are
-            the compute data above and the published frontier, not a browser tab pretending.
+            n ≤ 10,000,000 so the full list stays instant — for a single pair at any size,
+            use the calculator above.
           </p>
           <Search bound={bound || 0} />
         </div>

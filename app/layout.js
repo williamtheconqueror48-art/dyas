@@ -38,8 +38,9 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <a className="wordmark" href="/">DYAS<span className="greek">δυάς</span></a>
             <nav>
+              <a href="/#calculator">Calculator</a>
               <a href="/#comet">Comet</a>
-              <a href="/#search">Search</a>
+              <a href="/#search">Partitions</a>
               <a href="/#formalisation">Formalisation</a>
               <a href="/#known">Known results</a>
               <a href="/#findings">Findings</a>
