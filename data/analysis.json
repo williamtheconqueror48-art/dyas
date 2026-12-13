@@ -1,0 +1,475 @@
+{
+  "source": "dyas-compute-1e9",
+  "label": "VERIFIED-TO-BOUND",
+  "bound": 1000000000,
+  "definitions": {
+    "r(n)": "unordered prime pairs p<=q, p+q=n",
+    "S(n)": "2*C2*prod_{p|n,p>2}(p-1)/(p-2), C2=0.6601618158468696 (twin-prime constant)",
+    "predicted": "(S(n)/2)*n/(ln n)^2*f(ln n), f(L)=1+2/L+(6-pi^2/6)/L^2+(12+4*zeta(3))/L^3 (integral correction; validated vs numeric integration, error <0.01% for n>=10^7)"
+  },
+  "findings": [
+    {
+      "title": "Verified to 10^9 \u2014 and that is all it says",
+      "label": "VERIFIED-TO-BOUND",
+      "body": "Every even n with 4 <= n <= 1,000,000,000 is a sum of two primes in this computation (499,999,999 evens, 0 failures). This is a finite check, not a proof of Goldbach's conjecture. The published frontier is far beyond this (4x10^18, Oliveira e Silva, Herzog & Pardi, 2014, REPORTED from literature, not computed here)."
+    },
+    {
+      "title": "The mod-3 bands are the singular series, measured",
+      "label": "VERIFIED-TO-BOUND",
+      "body": "For even n in [10^6,10^7], mean r(n) is 38,865 for multiples of 3 vs 19,433 for the rest \u2014 a factor of 2.000. After dividing by the Hardy-Littlewood prediction (which contains the factor (3-1)/(3-2)=2), both classes sit at mean ratio 0.9991 vs 0.9991. The comet's bands are arithmetic, not noise."
+    },
+    {
+      "title": "Hardy-Littlewood tracks r(n) to fractions of a percent",
+      "label": "VERIFIED-TO-BOUND",
+      "body": "With the integral correction, r(n)/predicted over [10^6,10^7] has mean 0.9991 and sd 0.0040; the worst near-miss in the range still has ratio 0.9651 (n=1,044,652). Sampled ratios in (10^8,10^9] average 1.0001 (sd 0.0014). Without the integral correction the naive n/(ln n)^2 prediction under-reads by ~15% at 10^6-10^7."
+    },
+    {
+      "title": "The least prime in the partition stays tiny",
+      "label": "VERIFIED-TO-BOUND",
+      "body": "Over all evens to 10^9 the minimal prime has mean 35.80, median 19 in the top decade, and maximum 1789 at n=721,013,438. A strengthening 'minimal prime <= 1000 to 10^9' is KILLED (e.g. n=37,998,938 needs p=1039). Record p/(ln n)^2 reaches 4.30 at the bound and is still rising slowly."
+    },
+    {
+      "title": "Near-misses are not near at all",
+      "label": "VERIFIED-TO-BOUND",
+      "body": "The lowest r(n) relative to prediction in [10^6,10^7] is n=1,044,652 with r=4,879 partitions. The margin above zero is thousands of partitions throughout the computed range; nothing in the data strains toward a counterexample."
+    }
+  ],
+  "bandStats": {
+    "multiplesOf3": {
+      "count": 1500000,
+      "meanRatio": 0.999073,
+      "sdRatio": 0.00289
+    },
+    "other": {
+      "count": 3000001,
+      "meanRatio": 0.999091,
+      "sdRatio": 0.004427
+    }
+  },
+  "ratioStatsByRange": [
+    {
+      "nRange": [
+        10000,
+        100000
+      ],
+      "count": 45001,
+      "meanRatio": 0.990569,
+      "sdRatio": 0.023757,
+      "percentiles": {
+        "1": 0.925787,
+        "5": 0.950405,
+        "50": 0.991256,
+        "95": 1.028066,
+        "99": 1.048353
+      },
+      "minRatio": 0.847292,
+      "minRatioN": 13892,
+      "maxRatio": 1.119682,
+      "maxRatioN": 10306,
+      "meanRatioNaiveNoIntegralCorrection": 1.226204
+    },
+    {
+      "nRange": [
+        100000,
+        1000000
+      ],
+      "count": 450001,
+      "meanRatio": 0.997195,
+      "sdRatio": 0.009997,
+      "percentiles": {
+        "1": 0.970533,
+        "5": 0.98055,
+        "50": 0.997415,
+        "95": 1.013013,
+        "99": 1.021734
+      },
+      "minRatio": 0.919318,
+      "minRatioN": 144128,
+      "maxRatio": 1.063139,
+      "maxRatioN": 107986,
+      "meanRatioNaiveNoIntegralCorrection": 1.183266
+    },
+    {
+      "nRange": [
+        1000000,
+        10000000
+      ],
+      "count": 4500001,
+      "meanRatio": 0.999085,
+      "sdRatio": 0.003981,
+      "percentiles": {
+        "1": 0.9885,
+        "5": 0.992551,
+        "50": 0.999145,
+        "95": 1.005413,
+        "99": 1.009045
+      },
+      "minRatio": 0.965126,
+      "minRatioN": 1044652,
+      "maxRatio": 1.029891,
+      "maxRatioN": 1260136,
+      "meanRatioNaiveNoIntegralCorrection": 1.152408
+    }
+  ],
+  "ratioStatsByClass": {
+    "range": [
+      1000000,
+      10000000
+    ],
+    "multiplesOf3": {
+      "count": 1500000,
+      "meanR": 38865.38,
+      "meanRatio": 0.999073,
+      "sdRatio": 0.00289
+    },
+    "notMultiplesOf3": {
+      "count": 3000001,
+      "meanR": 19432.94,
+      "meanRatio": 0.999091,
+      "sdRatio": 0.004427
+    },
+    "multiplesOf5": {
+      "count": 900001,
+      "meanR": 32387.84,
+      "meanRatio": 0.999076,
+      "sdRatio": 0.003431
+    },
+    "multiplesOf7": {
+      "count": 642857,
+      "meanR": 30228.68,
+      "meanRatio": 0.999075,
+      "sdRatio": 0.003592
+    },
+    "multiplesOf15": {
+      "count": 300000,
+      "meanR": 48581.61,
+      "meanRatio": 0.999067,
+      "sdRatio": 0.00247
+    },
+    "multiplesOf105": {
+      "count": 42858,
+      "meanR": 56678.6,
+      "meanRatio": 0.999066,
+      "sdRatio": 0.002208
+    },
+    "coprimeTo105": {
+      "count": 2057143,
+      "meanR": 17712.4,
+      "meanRatio": 0.999095,
+      "sdRatio": 0.004634
+    }
+  },
+  "sampledRatioByDecade": [
+    {
+      "nRange": [
+        100000,
+        999999
+      ],
+      "count": 80,
+      "meanRatio": 1.000689,
+      "sdRatio": 0.013133,
+      "minRatio": 0.972873,
+      "maxRatio": 1.062698
+    },
+    {
+      "nRange": [
+        1000000,
+        9999999
+      ],
+      "count": 81,
+      "meanRatio": 0.999415,
+      "sdRatio": 0.004328,
+      "minRatio": 0.98859,
+      "maxRatio": 1.011025
+    },
+    {
+      "nRange": [
+        10000000,
+        99999999
+      ],
+      "count": 81,
+      "meanRatio": 1.000088,
+      "sdRatio": 0.001834,
+      "minRatio": 0.994686,
+      "maxRatio": 1.005521
+    },
+    {
+      "nRange": [
+        100000000,
+        1000000000
+      ],
+      "count": 82,
+      "meanRatio": 1.000119,
+      "sdRatio": 0.001357,
+      "minRatio": 0.998557,
+      "maxRatio": 1.009904
+    }
+  ],
+  "decadeEndpoints": [
+    {
+      "n": 1000000,
+      "r": 5402,
+      "singularSeries": 1.760432,
+      "predicted": 5413.86,
+      "ratio": 0.997809
+    },
+    {
+      "n": 10000000,
+      "r": 38807,
+      "singularSeries": 1.760432,
+      "predicted": 38789.55,
+      "ratio": 1.00045
+    },
+    {
+      "n": 100000000,
+      "r": 291400,
+      "singularSeries": 1.760432,
+      "predicted": 291596.1,
+      "ratio": 0.999328
+    },
+    {
+      "n": 1000000000,
+      "r": 2274205,
+      "singularSeries": 1.760432,
+      "predicted": 2272081.46,
+      "ratio": 1.000935
+    }
+  ],
+  "nearMisses": [
+    {
+      "n": 1044652,
+      "r": 4879,
+      "predicted": 5055.3,
+      "ratio": 0.965126
+    },
+    {
+      "n": 1370582,
+      "r": 5243,
+      "predicted": 5428.06,
+      "ratio": 0.965906
+    },
+    {
+      "n": 1070684,
+      "r": 4155,
+      "predicted": 4300.97,
+      "ratio": 0.96606
+    },
+    {
+      "n": 1383632,
+      "r": 5163,
+      "predicted": 5341.21,
+      "ratio": 0.966634
+    },
+    {
+      "n": 1224044,
+      "r": 4658,
+      "predicted": 4815.41,
+      "ratio": 0.967312
+    },
+    {
+      "n": 1125848,
+      "r": 4341,
+      "predicted": 4487.16,
+      "ratio": 0.967427
+    },
+    {
+      "n": 1353698,
+      "r": 5086,
+      "predicted": 5256.53,
+      "ratio": 0.967558
+    },
+    {
+      "n": 1194392,
+      "r": 4598,
+      "predicted": 4749.77,
+      "ratio": 0.968048
+    },
+    {
+      "n": 1243772,
+      "r": 4762,
+      "predicted": 4918.71,
+      "ratio": 0.96814
+    },
+    {
+      "n": 1384892,
+      "r": 5177,
+      "predicted": 5345.28,
+      "ratio": 0.968517
+    },
+    {
+      "n": 1582598,
+      "r": 6268,
+      "predicted": 6469.75,
+      "ratio": 0.968817
+    },
+    {
+      "n": 1283528,
+      "r": 4858,
+      "predicted": 5012.45,
+      "ratio": 0.969186
+    },
+    {
+      "n": 1042136,
+      "r": 4076,
+      "predicted": 4204.11,
+      "ratio": 0.969527
+    },
+    {
+      "n": 1379822,
+      "r": 5511,
+      "predicted": 5684.09,
+      "ratio": 0.969548
+    },
+    {
+      "n": 1255922,
+      "r": 4772,
+      "predicted": 4921.15,
+      "ratio": 0.969691
+    },
+    {
+      "n": 1078976,
+      "r": 4404,
+      "predicted": 4541.38,
+      "ratio": 0.96975
+    },
+    {
+      "n": 1219160,
+      "r": 6443,
+      "predicted": 6642.19,
+      "ratio": 0.970011
+    },
+    {
+      "n": 1227404,
+      "r": 4743,
+      "predicted": 4887.46,
+      "ratio": 0.970442
+    },
+    {
+      "n": 1100798,
+      "r": 4291,
+      "predicted": 4420.99,
+      "ratio": 0.970597
+    },
+    {
+      "n": 1150148,
+      "r": 4435,
+      "predicted": 4568.74,
+      "ratio": 0.970727
+    }
+  ],
+  "minRConst": {
+    "range": [
+      1000000,
+      10000000
+    ],
+    "minValue": 0.744036,
+    "atN": 8930354,
+    "r": 25939
+  },
+  "minPrimeDecades": [
+    {
+      "range": "le_1e6",
+      "nRange": [
+        4,
+        1000000
+      ],
+      "count": 499999,
+      "meanMinPrime": 19.804624,
+      "maxMinPrime": 523,
+      "quantiles": {
+        "0.5": 11,
+        "0.9": 47,
+        "0.99": 113,
+        "0.999": 199
+      },
+      "meanLnN": 12.8156,
+      "meanOverMeanLnN": 1.5454
+    },
+    {
+      "range": "1e6_1e7",
+      "nRange": [
+        1000002,
+        10000000
+      ],
+      "count": 4500000,
+      "meanMinPrime": 25.472007,
+      "maxMinPrime": 751,
+      "quantiles": {
+        "0.5": 13,
+        "0.9": 61,
+        "0.99": 157,
+        "0.999": 271
+      },
+      "meanLnN": 15.3739,
+      "meanOverMeanLnN": 1.6568
+    },
+    {
+      "range": "1e7_1e8",
+      "nRange": [
+        10000002,
+        100000000
+      ],
+      "count": 45000000,
+      "meanMinPrime": 30.823929,
+      "maxMinPrime": 1093,
+      "quantiles": {
+        "0.5": 17,
+        "0.9": 73,
+        "0.99": 193,
+        "0.999": 337
+      },
+      "meanLnN": 17.6765,
+      "meanOverMeanLnN": 1.7438
+    },
+    {
+      "range": "1e8_1e9",
+      "nRange": [
+        100000002,
+        1000000000
+      ],
+      "count": 450000000,
+      "meanMinPrime": 36.423345,
+      "maxMinPrime": 1789,
+      "quantiles": {
+        "0.5": 19,
+        "0.9": 89,
+        "0.99": 229,
+        "0.999": 397
+      },
+      "meanLnN": 19.9791,
+      "meanOverMeanLnN": 1.8231
+    }
+  ],
+  "strengthenings": [
+    {
+      "statement": "min_prime(n) <= 1789 for all even n <= 10^9",
+      "status": "VERIFIED-TO-BOUND",
+      "evidence": "exact maximum 1789 at n=721013438"
+    },
+    {
+      "statement": "min_prime(n) <= 1000 for all even n <= 10^9",
+      "status": "KILLED",
+      "evidence": "n=37998938 has min_prime 1039 (record sequence in records.json)"
+    },
+    {
+      "statement": "min_prime(n) = O((ln n)^2) with constant <= 4.31",
+      "status": "CONSISTENT-TO-BOUND, NOT PROVED",
+      "evidence": "max record ratio p/(ln n)^2 = 4.3004 at n=721013438; ratio still rising across records, so the constant is not settled by this data"
+    },
+    {
+      "statement": "r(n) >= 0.74*n/(ln n)^2 for even n in [10^6,10^7]",
+      "status": "VERIFIED-IN-RANGE",
+      "evidence": "minimum of r(n)*(ln n)^2/n = 0.744036 at n=8930354"
+    },
+    {
+      "statement": "0.95 <= r(n)/predicted <= 1.05 for even n in [10^6,10^7]",
+      "status": "VERIFIED-IN-RANGE",
+      "evidence": "observed ratio range [0.965126, 1.029891]"
+    },
+    {
+      "statement": "multiples of 3 have twice the partitions, singular series explains it",
+      "status": "VERIFIED-IN-RANGE",
+      "evidence": "mean r ratio 2.0000; mean r/predicted 0.999073 vs 0.999091 on [10^6,10^7]"
+    }
+  ]
+}

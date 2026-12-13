@@ -1,0 +1,20 @@
+{
+  "name": "dyas",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "DYAS (δυάς, pair): Goldbach, made checkable. Every even number, a pair of primes — the frontier, measured. Comet computed, partitions searchable, statements formalised in Lean 4; verification-to-bound labelled as such, never as proof.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "ingest": "node scripts/ingest.mjs",
+    "og": "python3 scripts/make_og.py"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

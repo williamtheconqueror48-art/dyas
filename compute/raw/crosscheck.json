@@ -1,0 +1,25 @@
+{
+  "overlap_bound": 10000000,
+  "pi_1e7_python": 664579,
+  "python_unassigned_evens_le_1e7": 0,
+  "python_max_minprime_le_1e7": 751,
+  "python_max_minprime_n_le_1e7": 3807404,
+  "minprime_mismatches_le_1e7": 0,
+  "t_python_sieve_minprime_s": 4.743,
+  "fft_max_rounding_error": 5.820766091346741e-11,
+  "r_100": 6,
+  "evens_le_1e7_with_r_zero": 0,
+  "r_1e6": 5402,
+  "r_1e7": 38807,
+  "r_spotcheck_direct_mismatches": 0,
+  "r_spotcheck_count": 200,
+  "t_fft_r_s": 23.505,
+  "mr_sample_count": 3000,
+  "mr_sample_n_range": [
+    10260000,
+    999860000
+  ],
+  "mr_sample_mismatches": 0,
+  "t_mr_s": 0.213,
+  "t_total_s": 28.464
+}

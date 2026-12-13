@@ -1,0 +1,106 @@
+{
+  "bound": 1000000000,
+  "runtimeSeconds": 21.031,
+  "method": "Odd-only bitset sieve of Eratosthenes to bound + increasing-prime minimal-prime search per even n (C, OpenMP, 4 threads). Cross-checked by independent Python sieve/minimal-prime assignment and FFT convolution to 10^7, Miller-Rabin samples beyond.",
+  "source": "dyas-compute-1e9",
+  "failures": 0,
+  "generatedAt": "2026-12-13T09:34:57Z",
+  "label": "VERIFIED-TO-BOUND",
+  "disclaimer": "Finite verification to the bound. Not a proof of Goldbach's conjecture.",
+  "evensChecked": 499999999,
+  "threads": 4,
+  "phaseSeconds": {
+    "sieve": 1.583,
+    "verify": 11.624,
+    "piAndGaps": 1.919,
+    "sampledR": 5.886
+  },
+  "hardware": "AMD EPYC 9D25 (shared VM, 4 threads requested), gcc 13.3 -O3 -march=native -fopenmp",
+  "piCheckpoints": {
+    "1e1": 4,
+    "1e2": 25,
+    "1e3": 168,
+    "1e4": 1229,
+    "1e5": 9592,
+    "1e6": 78498,
+    "1e7": 664579,
+    "1e8": 5761455,
+    "1e9": 50847534
+  },
+  "meanMinPrime": 35.804217,
+  "maxMinPrime": {
+    "n": 721013438,
+    "p": 1789
+  },
+  "maxPrimeGap": {
+    "gap": 282,
+    "afterPrime": 436273009,
+    "bound": 1000000000
+  },
+  "crosscheck": {
+    "overlap_bound": 10000000,
+    "pi_1e7_python": 664579,
+    "python_unassigned_evens_le_1e7": 0,
+    "python_max_minprime_le_1e7": 751,
+    "python_max_minprime_n_le_1e7": 3807404,
+    "minprime_mismatches_le_1e7": 0,
+    "t_python_sieve_minprime_s": 4.743,
+    "fft_max_rounding_error": 5.820766091346741e-11,
+    "r_100": 6,
+    "evens_le_1e7_with_r_zero": 0,
+    "r_1e6": 5402,
+    "r_1e7": 38807,
+    "r_spotcheck_direct_mismatches": 0,
+    "r_spotcheck_count": 200,
+    "t_fft_r_s": 23.505,
+    "mr_sample_count": 3000,
+    "mr_sample_n_range": [
+      10260000,
+      999860000
+    ],
+    "mr_sample_mismatches": 0,
+    "t_mr_s": 0.213,
+    "t_total_s": 28.464
+  },
+  "dataFiles": {
+    "comet.json": "r(n) full to 10^6 (n=4+2i), binned 10^6-10^7, sampled points to bound",
+    "records.json": "minimal-prime records, r records to 10^7, near-misses, prime-gap records",
+    "analysis.json": "Hardy-Littlewood ratio statistics, findings, strengthenings kept/killed",
+    "cert-minprime-100k.json": "minimal primes for even n<=100000, index k=n/2 (Lean checker)",
+    "minprime_le_1e7.bin.gz": "gzip of uint32 little-endian array, index k=n/2, k=0..5000000, min_prime for even n<=10^7 (0 for n<4)",
+    "sampled_minprime.tsv.gz": "gzip TSV n,min_prime for n a multiple of 20000 up to bound",
+    "generated.json": "app bundle (summary/comet/records/analysis)",
+    "HASHES.txt": "SHA256 of every data file except HASHES.txt itself"
+  },
+  "fileHashes": {
+    "analysis.json": {
+      "sha256": "3db59fec5c62cf211017db8a1b6e952dcba2a72207fe3491643a1c8a9623d817",
+      "bytes": 11551
+    },
+    "cert-minprime-100k.json": {
+      "sha256": "fff52563ea06fd109bbbf3e843c6da16fa004b4c9e2e3c752059d76ffe8cd0b2",
+      "bytes": 125530
+    },
+    "comet.json": {
+      "sha256": "2a054ca795a79c86e9e4eac9a2b2c701e74e4bc66f9187aa3b42a2b3d9deff04",
+      "bytes": 2530342
+    },
+    "generated.json": {
+      "sha256": "9784f7e9204f7bb2689f6765d6d793255e9d3c39a6d42b902fe4b840ea5a828a",
+      "bytes": 2551833
+    },
+    "minprime_le_1e7.bin.gz": {
+      "sha256": "0cc3c6ed6ec55c700da842332f53d2bc17be915a3f2a1581ed9772f97d8108e9",
+      "bytes": 1695533
+    },
+    "records.json": {
+      "sha256": "1becd156462266a09854152467250cdc6bfc3f885cebe531444d8633deae28e4",
+      "bytes": 21473
+    },
+    "sampled_minprime.tsv.gz": {
+      "sha256": "af84abf4d5d55d5eac7d3c264b121cad79e02613021cbb859f1f6b751e1d7332",
+      "bytes": 154666
+    }
+  },
+  "fileHashesNote": "Hashes of all data files except summary.json itself and HASHES.txt; HASHES.txt also covers summary.json."
+}
