@@ -16,6 +16,19 @@ Pardi, *Mathematics of Computation* 83, 2014). Ternary Goldbach is PROVED
 (Helfgott, 2013); Chen's "1 + 2" theorem (1973) is the closest sieve result.
 No novelty is claimed for any known result; sources are cited on the site.
 
+## Objective — the minimum theorem (OPEN)
+
+The site's headline objective: ∃ c > 0, ∃ N₀ such that for all even N ≥ N₀,
+ℒ(N) ≤ −c·W(N), where z = ⌊N^{1/3}⌋, ρ_N is the z-rough indicator,
+λ is the Liouville function, ℒ(N) = Σ_{p ≤ N/2 prime} ρ_N(N−p)·λ(N−p),
+R(N) is the rough count, G(N) the unordered Goldbach count, and
+W(N) = (N/log²N)·∏_{odd ℓ|N} (ℓ−1)/(ℓ−2). Since R = G + S and ℒ = S − G
+(S = semiprime complements), 2G = R − ℒ and G ≥ −ℒ ≥ c·W > 0 would follow —
+quantitative Goldbach. Status, labelled exactly: OPEN pointwise; heuristic
+limit ℒ/W → C₂(ln 2 − 1) = −0.20257; averaged version PROVED; provable
+pointwise |ℒ| ≤ 2.6406·W, sign unknown; compute ℒ/W = −0.24546 sampled at
+10⁹. Goldbach is NOT proved. See the Objective section on the site.
+
 ## Calculator
 
 Type any even integer (up to 5,000 digits) and DYAS finds its minimal prime

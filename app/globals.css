@@ -123,3 +123,19 @@ header.site nav { gap: 14px; font-size: 12.5px; flex-wrap: nowrap; white-space: 
   header.site nav { flex-wrap: wrap; white-space: normal; }
 }
 section.block, .hero { scroll-margin-top: 72px; }
+
+/* Objective: headline minimum theorem */
+.objective { border-top: 3px solid var(--gold-bright); }
+.objective-h3 { font-size: 28px; font-weight: 400; margin: 38px 0 14px; }
+.theorem-box { background: var(--board); color: var(--chalk); border: 1px solid rgba(232,197,71,.55); padding: 26px 28px 20px; margin: 22px 0 8px; }
+.theorem-box .label { color: rgba(242,234,216,.62); }
+.theorem-box p { color: rgba(242,234,216,.88); }
+.theorem-stmt { font-size: clamp(26px, 4.2vw, 44px); line-height: 1.25; margin: 14px 0; color: var(--gold-bright) !important; overflow-x: auto; white-space: nowrap; padding-bottom: 6px; }
+.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 40px; }
+.defs > div { border-top: 1px solid var(--hairline); padding-top: 14px; margin-bottom: 20px; }
+.defs .mono { font-size: 16.5px; overflow-wrap: anywhere; }
+.defs p { font-size: 16.5px; margin: 8px 0 0; }
+ol.chain { max-width: 78ch; padding-left: 1.4em; }
+ol.chain li { margin-bottom: 12px; }
+.chain-stmt { font-size: clamp(20px, 3vw, 30px); text-align: center; padding: 18px 16px; }
+header.site nav { gap: 12px; font-size: 12px; }
