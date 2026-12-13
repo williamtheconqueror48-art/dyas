@@ -12,7 +12,7 @@ export const metadata = {
     title: 'DYAS — Goldbach, made checkable',
     description: 'Every even number, a pair of primes. The comet, the frontier, the formalisation — measured, labelled, checkable.',
     type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'DYAS — every even number, a pair of primes: the Goldbach comet on a blackboard' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'DYAS — the weighted Goldbach correlation formula in white on pitch black' }],
   },
   twitter: {
     card: 'summary_large_image',
