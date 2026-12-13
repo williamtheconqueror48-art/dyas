@@ -95,9 +95,15 @@ in a generic "bilinear form" transcription:
 - $d_1$ squarefree is essential [PROVED by counterexample at
   $N=100$ if dropped, dualisation §3.1]; $d_1$ is **unsigned**
   (the gcd collapse removed $\mu(d_1)$), $z$-smooth, and
-  automatically $(d_1b',N)=1$ on terms with
-  $N-a^2d_1b'>z$ prime (a common prime factor of $a^2d_1b'$
-  and $N$ divides the prime complement).
+  **Correction (bilinear-closure.md §1):** $(d_1b',N)=1$ does
+  NOT hold automatically on prime-complement terms. A common
+  prime factor of $a^2d_1b'$ and $N$ divides the prime
+  complement $q=N-a^2d_1b'$, hence equals $q$ itself: diagonal
+  terms with $\gcd(a^2d_1b',N)=q$, $q\mid N$ prime,
+  $a^2d_1b'=N-q$ occur (e.g. $N=2p$, $a=d_1=1$, $b'=p$).
+  Grouped by $m=N-q$ their total contribution is
+  $O(\omega(N))=o(W)$; see bilinear-closure.md §1 for the exact
+  gcd partition and dependent-argument audit.
 - Ranges [PROVED]: $a\le\sqrt{N-2}$, $d_1b'\le N-2$,
   $a^2d_1b'\in[N/2,N-2]$ pins each variable given the other
   two. Grouping by $t=d_1b'$ at fixed $a$ recovers

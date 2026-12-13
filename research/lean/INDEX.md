@@ -51,5 +51,7 @@ in `DyasResearch/Audit.lean`.
 | `research/parity-duality-audit.md` | `Statements + ParityDuality` | `DyasStatements.min_of_main_add_error`, `DyasParityDuality.dual_error_implies_min` | main term/audit in report; error OPEN |
 | `research/mobius-bilinear.md` | `MobiusBilinear` | `DyasMobiusBilinearExact.alphaCoeff`, `DyasMobiusBilinearExact.bilinearBlock`, `DyasMobiusBilinearExact.BilinearMainBound`, `DyasMobiusBilinearExact.BilinearTailEstimate`, `DyasMobiusBilinearExact.BilinearTailBound`, `DyasMobiusBilinearExact.min_of_bilinear_main_tail`, `DyasMobiusBilinearExact.quantitative_of_bilinear` (generic `DyasMobiusBilinear.*` interface insufficient: no α/a=1/dyadic) | (BIL) OPEN explicit hypotheses; conditional implications PROVED; block-decomposition finite lemmas are archive obligations, not yet proved |
 
+| `research/bilinear-closure.md` | `BilinearClosure + MobiusBilinear` | `DyasBilinearClosure.gcd_claim_false`, `DyasBilinearClosure.common_prime_eq_complement`, `DyasBilinearClosure.a1Sum_eq_main_add_tail`, `DyasBilinearClosure.scriptL_decomposition`, `DyasBilinearClosure.eSquare_natAbs_le`, `DyasBilinearClosure.tail_aggregation`, `DyasBilinearClosure.min_of_bil_closure`, `DyasBilinearClosure.quantitative_of_bil_closure` | gcd claim FALSE corrected, diagonal O(omega(N)); decomposition/tail/square/conditional chain PROVED; BIL-MAIN/BIL-TAIL OPEN hypotheses |
+
 Modules live in `research/lean/DyasResearch/`; build with `lake build`
 in `research/lean/` (Lean 4.36.0, core only, no Mathlib).

@@ -14,3 +14,4 @@ import DyasResearch.Statements
 import DyasResearch.MobiusBilinear
 import DyasResearch.Index
 import DyasResearch.Audit
+import DyasResearch.BilinearClosure
