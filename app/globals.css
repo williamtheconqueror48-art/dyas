@@ -139,3 +139,5 @@ ol.chain { max-width: 78ch; padding-left: 1.4em; }
 ol.chain li { margin-bottom: 12px; }
 .chain-stmt { font-size: clamp(20px, 3vw, 30px); text-align: center; padding: 18px 16px; }
 header.site nav { gap: 12px; font-size: 12px; }
+.theorem-stmt { white-space: normal; overflow-x: visible; }
+@media (max-width: 760px) { section.block, .hero { scroll-margin-top: 196px; } }
