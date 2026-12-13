@@ -8,12 +8,12 @@ import { sieve, hlPrediction, fmt } from '../lib/goldbach.js';
 export default function Comet({ comet, bound }) {
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
-  const [maxN, setMaxN] = useState(bound);
+  const [maxN, setMaxN] = useState(Math.min(bound, 1000000));
   const [showHL, setShowHL] = useState(true);
   const [mod3, setMod3] = useState(true);
   const [hover, setHover] = useState(null);
 
-  useEffect(() => { setMaxN(bound); }, [bound]);
+  useEffect(() => { setMaxN(Math.min(bound, 1000000)); }, [bound]);
 
   useEffect(() => {
     const canvas = canvasRef.current, wrap = wrapRef.current;
