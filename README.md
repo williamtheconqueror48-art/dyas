@@ -19,7 +19,9 @@ No novelty is claimed for any known result; sources are cited on the site.
 ## Calculator
 
 Type any even integer (up to 5,000 digits) and DYAS finds its minimal prime
-pair in the browser: BigInt Miller–Rabin, deterministic and exact below
+pair in the browser. The prime search has no ceiling: candidates are
+generated indefinitely (segmented sieve, chunked async with progress and
+cancel) until a pair is found. BigInt Miller–Rabin, deterministic and exact below
 3.317×10²⁴ (first 13 prime bases), Baillie–PSW plus recorded random-base
 rounds beyond it, labelled probable prime with the error bound stated.
 Each result carries a Lean 4 certificate snippet — an exact kernel-checked

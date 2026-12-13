@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { partitions, fmt } from '../lib/goldbach.js';
 import {
   parseEvenInput, findMinimalPair, singularSeriesPartial, hlPredictionBig,
@@ -23,20 +23,28 @@ export default function Calculator() {
   const [input, setInput] = useState('100');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(null);
+  const [notice, setNotice] = useState(null);
   const [result, setResult] = useState(null);
   const [copied, setCopied] = useState(false);
+  const abortRef = useRef(null);
 
   async function run(raw) {
     const parsed = parseEvenInput(raw);
     setCopied(false);
     if (parsed.error) { setError(parsed.error); setResult(null); return; }
-    setError(null); setBusy(true); setProgress(0); setResult(null);
+    setError(null); setNotice(null); setBusy(true); setProgress(null); setResult(null);
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
       const { n, digits } = parsed;
-      const pair = await findMinimalPair(n, setProgress);
+      const pair = await findMinimalPair(n, { onProgress: setProgress, signal: controller.signal });
+      if (pair.cancelled) {
+        setNotice(`Search cancelled after ${fmt(pair.steps)} candidate primes (reached p = ${pair.currentP?.toString()}). There is no search ceiling — it would have kept going. Stopping is not a counterexample; nothing about this N is settled either way.`);
+        return;
+      }
       if (!pair.p) {
-        setError(`No pair found with minimal prime up to 10,000,000 after ${fmt(pair.steps)} candidates. That is a search limit, not a counterexample — report it, do not celebrate it.`);
+        setError(`Complete search: every prime p ≤ N/2 tested (${fmt(pair.steps)} candidates) and N − p composite every time, each with a witness. That would be a counterexample to Goldbach — verify it independently before believing this tab.`);
         return;
       }
       const singular = singularSeriesPartial(n);
@@ -84,6 +92,11 @@ export default function Calculator() {
         <button type="submit" className="go" disabled={busy}>
           {busy ? 'Searching…' : 'Find the pair'}
         </button>
+        {busy && (
+          <button type="button" className="chip" onClick={() => abortRef.current?.abort()}>
+            Cancel search
+          </button>
+        )}
         {EXAMPLES.map((ex) => (
           <button key={ex.label} type="button" className="chip" disabled={busy}
             onClick={() => { setInput(ex.value); run(ex.value); }}>
@@ -93,9 +106,15 @@ export default function Calculator() {
       </form>
       {busy && (
         <p className="rule-line" role="status">
-          Testing odd primes p upward from 3{progress ? ` — ${fmt(progress)} candidates so far` : ''}…
+          Testing odd primes p upward from 3 — no search ceiling; this runs until a pair
+          is found or you cancel
+          {progress
+            ? ` — ${fmt(progress.steps)} candidates tested, currently at p = ${progress.currentP}, ${(progress.elapsedMs / 1000).toFixed(1)}s elapsed`
+            : ''}
+          …
         </p>
       )}
+      {notice && <p className="rule-line" role="status">{notice}</p>}
       {error && <p className="error" role="alert">{error}</p>}
 
       {result && !error && (
@@ -127,6 +146,12 @@ export default function Calculator() {
                     q is beyond the deterministic Miller–Rabin bound (3.317×10²⁴), so DYAS
                     labels it probable and shows its work.</>}
             </p>
+            {result.pVerdict && !result.pVerdict.deterministic && (
+              <p style={{ margin: '8px 0 0' }}>
+                <span className="badge predicted">Probable prime</span> p itself is beyond the
+                deterministic bound: {result.pVerdict.method}.
+              </p>
+            )}
             {result.qVerdict.bases?.length > 0 && (
               <p className="mono calc-bases">
                 bases: {result.qVerdict.bases.map((b) => (b.length > 30 ? `${b.slice(0, 18)}…(${b.length} digits)` : b)).join(', ')}

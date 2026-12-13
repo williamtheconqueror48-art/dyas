@@ -114,7 +114,9 @@ export default function Page() {
           <h2>Type any even number. Check the conjecture on it.</h2>
           <p>
             Any even integer, up to 5,000 digits. The calculator searches odd primes p upward
-            from 3 and tests q = N − p with BigInt Miller–Rabin: <strong>deterministic</strong> and
+            from 3 with no search ceiling — candidate primes are generated indefinitely
+            (segmented sieve), with progress shown and a cancel button — and tests
+            q = N − p with BigInt Miller–Rabin: <strong>deterministic</strong> and
             exact below 3.317×10<sup>24</sup> (first 13 prime bases), Baillie–PSW plus recorded
             random-base rounds beyond it, labelled <strong>probable prime</strong> with the
             composite-pass probability stated. It returns the minimal prime, the search cost,
