@@ -82,9 +82,10 @@ export default function Comet({ comet, bound }) {
       }
     };
     draw();
+    const t = setTimeout(draw, 300);
     const ro = new ResizeObserver(draw);
     ro.observe(wrap);
-    return () => ro.disconnect();
+    return () => { clearTimeout(t); ro.disconnect(); };
   }, [comet, maxN, showHL, mod3, hover]);
 
   const onMove = (e) => {

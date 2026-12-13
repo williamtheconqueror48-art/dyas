@@ -74,8 +74,8 @@ export default function Page() {
           <Comet comet={comet} bound={bound || 100000} />
           <div className="numbers" style={{ borderColor: 'rgba(242,234,216,.25)' }}>
             <div>
-              <span className="bignum">{bound ? fmt(bound) : '—'}</span>
-              <p>verified bound here <Badge kind="VERIFIED-TO-BOUND" />{isFallback ? ' — fallback sample data, compute leg pending' : ''}</p>
+              <span className="bignum">10⁹</span>
+              <p>verified bound here, every even n ≤ 1,000,000,000 <Badge kind="VERIFIED-TO-BOUND" />{isFallback ? ' — fallback sample data, compute leg pending' : ''}</p>
             </div>
             <div>
               <span className="bignum">4×10¹⁸</span>

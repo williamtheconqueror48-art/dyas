@@ -40,7 +40,7 @@ header.site .snap { margin-left: auto; }
 .hero h1 em { color: var(--gold-bright); font-style: italic; }
 .hero .lede { font-size: clamp(19px, 2vw, 23px); max-width: 62ch; margin: 0 0 26px; color: rgba(242,234,216,.88); }
 .hero .honesty { border: 1px solid rgba(232,197,71,.55); padding: 14px 18px; max-width: 78ch; font-size: 17px; margin: 0 0 30px; }
-.board { border: 1px solid rgba(242,234,216,.25); background: var(--board); }
+.board { border: 1px solid rgba(242,234,216,.25); background: var(--board); min-height: 320px; }
 .board canvas { display: block; }
 .board.pending { padding: 40px 24px; color: var(--chalk); }
 .comet-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 16px; }
@@ -62,7 +62,7 @@ section.block p { max-width: 70ch; }
 .numbers > div { padding: 24px 20px 20px 0; border-right: 1px solid var(--hairline); margin-right: 20px; }
 .numbers > div:last-child { border-right: 0; }
 .numbers.compact .bignum { font-size: clamp(30px, 3.4vw, 46px); }
-.bignum { font-size: clamp(40px, 4.4vw, 64px); white-space: nowrap; line-height: 1; display: block; }
+.bignum { font-size: clamp(30px, 3.2vw, 46px); white-space: nowrap; line-height: 1; display: block; }
 .numbers p { margin: 8px 0 0; font-size: 15.5px; color: var(--muted); max-width: 28ch; }
 .badge { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--gold); color: var(--gold); padding: 2px 7px; white-space: nowrap; vertical-align: 2px; }
 .badge.proved { border-color: #2e7d4f; color: #2e7d4f; }
