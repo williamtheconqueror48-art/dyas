@@ -4,7 +4,7 @@ import generated from '../data/generated.json';
 const bound = generated.summary?.bound;
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://dyas.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://dyas-one.vercel.app'),
   title: 'DYAS — Goldbach, made checkable',
   description:
     'DYAS (δυάς, pair): every even number, a pair of primes — the frontier, measured. The Goldbach comet computed, partitions searchable, statements formalised in Lean 4. Verification to a bound is labelled as such; the binary conjecture is not proved, and this site never says it is.',
