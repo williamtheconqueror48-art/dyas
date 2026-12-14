@@ -1,0 +1,200 @@
+{
+  "range_even_N": [
+    8,
+    20000
+  ],
+  "count": 9997,
+  "identity": "D=R-T1=-S_main=P-E verified exact for all rows",
+  "direct_enumeration_checked_even_N_up_to": 2000,
+  "direct_checked": 997,
+  "b0_boundary_contribution_nonzero_count_up_to_direct_max": 0,
+  "gcd_violations_total": 0,
+  "diagonal_terms_total": 29296,
+  "diagonal_c_total": -1110,
+  "pair_diagonal_total_up_to_direct_max": 53,
+  "Ms_values_seen": {
+    "-2": 5688,
+    "-1": 5915,
+    "0": 26586,
+    "1": 243805,
+    "2": 232,
+    "3": 5,
+    "4": 518
+  },
+  "summaries": [
+    {
+      "lo": 8,
+      "count": 9997,
+      "D_over_W_min": 0.0,
+      "D_over_W_max": 0.37158571605487034,
+      "argmin_N": 8,
+      "argmax_N": 17132,
+      "D_positive": 9626,
+      "D_zero": 371,
+      "D_negative": 0
+    },
+    {
+      "lo": 1000,
+      "count": 9501,
+      "D_over_W_min": 0.0,
+      "D_over_W_max": 0.37158571605487034,
+      "argmin_N": 1000,
+      "argmax_N": 17132,
+      "D_positive": 9420,
+      "D_zero": 81,
+      "D_negative": 0
+    },
+    {
+      "lo": 10000,
+      "count": 5001,
+      "D_over_W_min": 0.004370644689724991,
+      "D_over_W_max": 0.37158571605487034,
+      "argmin_N": 10010,
+      "argmax_N": 17132,
+      "D_positive": 5001,
+      "D_zero": 0,
+      "D_negative": 0
+    }
+  ],
+  "sample_rows": [
+    {
+      "N": 100,
+      "z": 4,
+      "B0": 8,
+      "S_main": 0,
+      "R": 0,
+      "T1": 0,
+      "P": 0,
+      "E": 0,
+      "D": 0,
+      "D_over_W": 0.0,
+      "diag_terms": 2,
+      "diag_c": 0
+    },
+    {
+      "N": 1000,
+      "z": 10,
+      "B0": 16,
+      "S_main": 0,
+      "R": 0,
+      "T1": 0,
+      "P": 0,
+      "E": 0,
+      "D": 0,
+      "D_over_W": 0.0,
+      "diag_terms": 2,
+      "diag_c": 0
+    },
+    {
+      "N": 10006,
+      "z": 21,
+      "B0": 64,
+      "S_main": -34,
+      "R": 31,
+      "T1": -3,
+      "P": 31,
+      "E": -3,
+      "D": 34,
+      "D_over_W": 0.28823021812475275,
+      "diag_terms": 2,
+      "diag_c": 0
+    },
+    {
+      "N": 17132,
+      "z": 25,
+      "B0": 128,
+      "S_main": -67,
+      "R": 68,
+      "T1": 1,
+      "P": 68,
+      "E": 1,
+      "D": 67,
+      "D_over_W": 0.37158571605487034,
+      "diag_terms": 2,
+      "diag_c": 0
+    },
+    {
+      "N": 19998,
+      "z": 27,
+      "B0": 128,
+      "S_main": -36,
+      "R": 38,
+      "T1": 2,
+      "P": 38,
+      "E": 2,
+      "D": 36,
+      "D_over_W": 0.0786558799826896,
+      "diag_terms": 4,
+      "diag_c": -1
+    },
+    {
+      "N": 20000,
+      "z": 27,
+      "B0": 128,
+      "S_main": -43,
+      "R": 43,
+      "T1": 0,
+      "P": 43,
+      "E": 0,
+      "D": 43,
+      "D_over_W": 0.1581524934464713,
+      "diag_terms": 2,
+      "diag_c": 0
+    }
+  ],
+  "boundary_examples": [
+    [
+      100,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0
+      }
+    ],
+    [
+      1000,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0
+      }
+    ],
+    [
+      10006,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0,
+        "q=N/2_c": 0,
+        "m=N/2_c": 0
+      }
+    ],
+    [
+      17132,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0
+      }
+    ],
+    [
+      19998,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0
+      }
+    ],
+    [
+      20000,
+      {
+        "q=2_c": 0,
+        "m=N-2_c": 0
+      }
+    ]
+  ],
+  "boundary_counts": {
+    "q_half_prime": 1227,
+    "q_half_c_nonzero": 0,
+    "q2_c_nonzero": 197,
+    "m_half_c_nonzero": 0,
+    "max_abs_diag_c": 4,
+    "max_diag_terms": 5
+  },
+  "note": "Numerical only: finite range, proves no asymptotic/sign/MIN/Goldbach."
+}

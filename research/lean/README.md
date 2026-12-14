@@ -17,8 +17,7 @@ lake build        # builds DyasResearch root: all modules + Index + Audit
 ```
 
 `DyasResearch/Index.lean` `#check`s every headline declaration (the
-report → declaration map is `INDEX.md` in this directory, all 75
-reports + site claims);
+report → declaration map is `INDEX.md` in this directory, all reports (Directives 04–16 included) + site claims);
 `DyasResearch/Audit.lean` `#print axioms` on headline theorems of
 every module — standard axioms only (`propext`, `Classical.choice`,
 `Quot.sound`, or subsets).
@@ -50,6 +49,8 @@ every module — standard axioms only (`propext`, `Classical.choice`,
 | `Directive12` | Gaussian norm, function-field, spectral blindness/mixing | directive12 |
 | `Directive13` | h_Q convolution, coefficient algebra, US2''+LAYER conditional assembly | directive13 |
 | `SiteClaims` | site/compute/calculator claim interfaces | app/page.js, README, calculator |
+| `Directive15` | spectral-route adversarial audit: coefficient sums, twist, MISS-SPEC equivalence | directive15 |
+| `FrontDoor` | canonical single `Estimate : Prop`, chain Estimate → MIN → QG → eventual Goldbach, five forms (objective-attempt §7), twist/LP no-go finite shadows | directive16-C, objective-attempt, objective-novel |
 | `Index` | `#check` headline index (all modules) | INDEX.md |
 | `Audit` | `#print axioms` headline audit (all modules) | — |
 
@@ -93,14 +94,16 @@ diagonal-minus-odd-energy decomposition) in finite dimensions over
 ‖T_N‖ = o(𝔖(N)), which remains the open/circular input recorded as
 `DyasStatements.OperatorNormHypothesis` / `HypothesisS`.
 
-## Counts (Directive 14)
+## Counts (Directive 16 fragment C)
 
-Research library: 659 theorems, 311 definitions/abbreviations across
-23 content modules (plus Index/Audit), Lean 4.36.0 core only.
-Directive 14 added Directive06 (26 thm), Directive10 (21),
+Research library: 737 theorems, 335 definitions across
+25 content modules (plus Index/Audit), Lean 4.36.0 core only
+(counted by `grep -c '^theorem'` / `grep -c '^def'` per module;
+additionally 2 lemmas, 5 abbreviations, 1 inductive). Directive 14 added Directive06 (26 thm), Directive10 (21),
 Directive12 (23), Directive13 (23), SiteClaims (18) = 111 theorems,
 and brought BilinearClosure/PosTheorem/Us2Interface/BivariateAudit/
-Directive09/Directive11 into Index/Audit. Formalisation leg
+Directive09/Directive11 into Index/Audit. Directive15 (30 thm) and
+FrontDoor (45 thm, 19 defs, Directive 16 fragment C) followed. Formalisation leg
 (`../../formalisation/`): 45 theorems, kernel verification to 10000.
 Goldbach / MIN / separation / AVG-MAIN unconditional are NOT proved;
 every analytic estimate is an explicit hypothesis definition.

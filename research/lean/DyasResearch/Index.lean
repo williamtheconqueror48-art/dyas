@@ -21,6 +21,8 @@ import DyasResearch.FourthMomentExhausted
 import DyasResearch.ParityDuality
 import DyasResearch.Statements
 import DyasResearch.MobiusBilinear
+import DyasResearch.FrontDoor
+import DyasResearch.Directive15
 
 /-
   Index.lean — headline declaration index for the DYAS research
@@ -459,3 +461,38 @@ import DyasResearch.MobiusBilinear
 #check @DyasSiteClaims.search_cap_lt_site_bound
 #check @DyasSiteClaims.pairCount
 #check @DyasSiteClaims.pairCount_le_length
+
+-- directive16-C: FrontDoor canonical Estimate chain + five forms
+#check @DyasFrontDoor.Estimate
+#check @DyasFrontDoor.EstimateAtProxy
+#check @DyasFrontDoor.MIN
+#check @DyasFrontDoor.QG
+#check @DyasFrontDoor.GoldbachEventual
+#check @DyasFrontDoor.concrete_identities
+#check @DyasFrontDoor.estimate_implies_min
+#check @DyasFrontDoor.min_implies_qg
+#check @DyasFrontDoor.qg_implies_goldbachEventual
+#check @DyasFrontDoor.concrete_estimate_implies_goldbach
+#check @DyasFrontDoor.Form1
+#check @DyasFrontDoor.Form2
+#check @DyasFrontDoor.Form3
+#check @DyasFrontDoor.Form4
+#check @DyasFrontDoor.Form5
+#check @DyasFrontDoor.five_forms_sufficient
+#check @DyasFrontDoor.min_implies_form2_of_main
+#check @DyasFrontDoor.min_iff_form5_of_R_bounds
+#check @DyasFrontDoor.min_false_at_twist
+#check @DyasFrontDoor.coeffObjective_ge_L
+#check @DyasFrontDoor.coeff_necessity_cS
+#check @DyasFrontDoor.finite_shadow_values
+
+-- directive15: spectral reciprocity / NEG-MOLL finite algebra
+#check @DyasDirective15.min_of_missSpec
+#check @DyasDirective15.missSpec_of_min
+#check @DyasDirective15.ratio_one_not_quarter
+#check @DyasDirective15.worst_piece_always_overshoots
+#check @DyasDirective15.joint_cancellation_is_extra_input
+#check @DyasDirective15.bilMain_false_at_twist
+#check @DyasDirective15.twist_test
+#check @DyasDirective15.constants_audit
+#check @DyasDirective15.saving_gaps

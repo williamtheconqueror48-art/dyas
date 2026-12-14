@@ -288,7 +288,68 @@ const STEPS = [
     ),
     chalk: 'geometry tested. parity unseen. kills recorded.',
   },
+  {
+    id: 'live-routes',
+    no: '11',
+    kicker: 'The two live routes',
+    title: 'Spectral reciprocity, and the one-sided fourth moment.',
+    status: 'OPEN',
+    formulaLabel: 'NEG-MOLL: a signed lambda-weighted negative moment with a short family-to-the-one-quarter mollifier, plus tail replacement costing little-o of N over log N, is open. Mu 4 plus of f nought equals little-o of 1 over M is open. The U cubed statistic is parity-blind and closed.',
+    formula: (
+      <>
+        NEG-MOLL: mollifier length <i>T</i><sup>1/2</sup> vs family <i>T</i><sup>2</sup>
+        {'  '}<span className="f-note-inline">ratio 1/4 needed; Heath–Brown gives ratio 1</span>
+        <span className="f-line" />
+        <i>μ</i><sub>4</sub><sup>+</sup>(<i>f</i><sub>0</sub>) = <i>o</i>(1/<i>M</i>),{'  '}<i>f</i> = ℒ/<i>W</i>
+        {'   '}·{'   '}
+        <span className="f-struck"><i>U</i><sup>3</sup> statistic</span>
+      </>
+    ),
+    note: (
+      <>Route one, spectral reciprocity: the spectrum is defined independently of Goldbach,
+      so the angle is non-circular — but there is no Motohashi identity for λ
+      (ζ(2<i>s</i>)/ζ(<i>s</i>) is not GL(2)), the mollifier/family ratio is 1 where
+      BHKM-type theory needs ≈1/4, and the provable bound sits a factor 14.04 from the
+      needed sign. The honest target, NEG-MOLL — a signed λ-weighted negative moment with
+      a short mollifier plus tail replacement — is <Stamp kind="OPEN" />. Route two, the
+      one-sided fourth moment <i>μ</i><sub>4</sub><sup>+</sup> = <i>o</i>(1/<i>M</i>): the implication
+      to MIN is <Stamp kind="PROVED" />, the two-sided form is heuristically false by drift,
+      and sign-definite/Fejér majorants restate the problem rather than improve it —
+      <Stamp kind="OPEN" />. Friedlander–Iwaniec axiom (B) is calibration only: literal
+      <i> G</i> ~ <i>C</i><sub>2</sub><i>W</i> alone would not even give MIN, since provable
+      semiprime bounds exceed the prime mass. And the <i>U</i><sup>3</sup> statistic on rough
+      complements was computed against the parity twist and a shuffle null: parity-blind,
+      closed <Stamp kind="FALSIFIED" /> as a lead.</>
+    ),
+    chalk: 'two live routes. neither close. U³ blind.',
+  },
+  {
+    id: 'front-door',
+    no: '12',
+    kicker: 'The Lean front door',
+    title: 'One Estimate proposition. The chain is kernel-checked.',
+    status: 'CONDITIONAL',
+    formulaLabel: 'Estimate implies MIN implies quantitative Goldbach implies eventual Goldbach. The implication chain is kernel-checked in Lean; Estimate itself is an explicit hypothesis, open.',
+    formula: (
+      <>
+        <span className="f-box f-big">Estimate ⟹ MIN ⟹ QG ⟹ GoldbachEventual</span>
+        <span className="f-line" />
+        <span className="f-note-inline">737 theorems · 335 definitions · 25 content modules · Lean 4.36, core only</span>
+      </>
+    ),
+    note: (
+      <>Every exact identity, conditional implication, twist/LP no-go and finite shadow in
+      the research archive is consolidated behind a single <i>Estimate : Prop</i> in
+      <i> FrontDoor.lean</i> — five equivalent-or-sufficient forms, equivalence only where
+      true. A future analytic lemma proving Estimate drops in and immediately yields MIN,
+      quantitative Goldbach, and eventual Goldbach. Estimate itself is an explicit
+      hypothesis, never an axiom: the chain is <Stamp kind="PROVED" />, the input is
+      <Stamp kind="OPEN" />. Goldbach, MIN and unconditional AVG-MAIN remain NOT proved.</>
+    ),
+    chalk: 'the door is built. the estimate is not.',
+  },
 ];
+
 
 export default function Blackboard() {
   const [revealed, setRevealed] = useState(() => new Set([STEPS[0].id]));

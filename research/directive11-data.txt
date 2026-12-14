@@ -1,0 +1,3 @@
+N=20000 z=27 B0=128 supp=364 supp/N=0.018 sumc=-264 sumc/(N/logN)=-0.131 L1=388 L1/N=0.019 L2=22 L2/sqrtN=0.152 max|F|=264 minor_max=23 minor/(N/log^2)=0.114 minor/sqrtN=0.165 W=204
+N=100000 z=46 B0=256 supp=1962 supp/N=0.020 sumc=-1234 sumc/(N/logN)=-0.142 L1=2140 L1/N=0.021 L2=52 L2/sqrtN=0.164 max|F|=1234 minor_max=191 minor/(N/log^2)=0.253 minor/sqrtN=0.603 W=754
+N=400000 z=73 B0=512 supp=8960 supp/N=0.022 sumc=-5268 sumc/(N/logN)=-0.170 L1=9934 L1/N=0.025 L2=114 L2/sqrtN=0.180 max|F|=5268 minor_max=466 minor/(N/log^2)=0.194 minor/sqrtN=0.737 W=2404

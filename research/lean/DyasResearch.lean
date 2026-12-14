@@ -25,3 +25,5 @@ import DyasResearch.Directive10
 import DyasResearch.Directive12
 import DyasResearch.Directive13
 import DyasResearch.SiteClaims
+import DyasResearch.Directive15
+import DyasResearch.FrontDoor

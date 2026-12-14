@@ -1,4 +1,6 @@
 import DyasResearch.Index
+import DyasResearch.FrontDoor
+import DyasResearch.Directive15
 
 /-
   Audit.lean — axiom audit for headline theorems of every module.
@@ -254,3 +256,37 @@ import DyasResearch.Index
 #print axioms DyasSiteClaims.averaged_not_pointwise_site
 #print axioms DyasSiteClaims.search_cap_lt_site_bound
 #print axioms DyasSiteClaims.pairCount_le_length
+
+-- Directive 16 fragment C: FrontDoor headline audit
+#print axioms DyasFrontDoor.constants_audit
+#print axioms DyasFrontDoor.concrete_identities
+#print axioms DyasFrontDoor.estimate_implies_min
+#print axioms DyasFrontDoor.min_implies_qg
+#print axioms DyasFrontDoor.qg_implies_goldbachEventual
+#print axioms DyasFrontDoor.concrete_estimate_implies_goldbach
+#print axioms DyasFrontDoor.five_forms_sufficient
+#print axioms DyasFrontDoor.form3_implies_min
+#print axioms DyasFrontDoor.form4_iff_form2
+#print axioms DyasFrontDoor.form5_implies_min
+#print axioms DyasFrontDoor.min_implies_form2_of_main
+#print axioms DyasFrontDoor.min_iff_form5_of_R_bounds
+#print axioms DyasFrontDoor.min_false_at_twist
+#print axioms DyasFrontDoor.estimate_error_false_at_twist
+#print axioms DyasFrontDoor.coeffObjective_ge_L
+#print axioms DyasFrontDoor.coeff_necessity_cS
+#print axioms DyasFrontDoor.coeff_necessity_cG
+#print axioms DyasFrontDoor.coeff_necessity_cO
+#print axioms DyasFrontDoor.convex_combination_cap
+#print axioms DyasFrontDoor.finite_shadow_values
+
+-- Directive 15: spectral reciprocity headline audit
+#print axioms DyasDirective15.min_of_missSpec
+#print axioms DyasDirective15.missSpec_of_min
+#print axioms DyasDirective15.ratio_one_not_quarter
+#print axioms DyasDirective15.worst_piece_always_overshoots
+#print axioms DyasDirective15.joint_cancellation_is_extra_input
+#print axioms DyasDirective15.bilMain_false_at_twist
+#print axioms DyasDirective15.min_false_at_twist
+#print axioms DyasDirective15.twist_test
+#print axioms DyasDirective15.constants_audit
+#print axioms DyasDirective15.saving_gaps

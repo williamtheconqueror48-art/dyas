@@ -22,6 +22,11 @@ const LEDGER = [
   ['BIL-MAIN, BIL-TAIL at fixed N', 'OPEN', 'The missing joint prime–complement cancellation.'],
   ['Fixed-constant POS: P ≥ p₀W, E ≤ e₀W, p₀ > e₀', 'FALSIFIED', 'Heuristically false: P/W, E/W ~ 0.4407·log log N, cancelling. p₀ = 0 quotable.'],
   ['Gaussian / Eisenstein / spectral-graph geometry as MIN mechanism', 'FALSIFIED', 'Twist-matched, blind, or erasive. Function-field geometry works; no transfer.'],
+  ['NEG-MOLL: signed λ negative moment, short mollifier + tail replacement', 'OPEN', 'Spectral route. Ratio 1 vs 1/4 needed; factor 14.04 from the sign. No Motohashi identity for λ.'],
+  ['μ₄⁺(f₀) = o(1/M), f = ℒ/W (one-sided fourth moment)', 'OPEN', 'Implication to MIN proved; two-sided form heuristically false by drift; Fejér majorants restate it.'],
+  ['Friedlander–Iwaniec axiom (B) for the Goldbach sequence', 'OPEN', 'Calibration only. Literal G ~ C₂W alone would not give MIN — provable S bounds exceed prime mass.'],
+  ['U³ statistic on rough complements distinguishes prime from twist', 'FALSIFIED', 'Computed vs twist and shuffle null: parity-blind, sparsity artefact. Closed.'],
+  ['Estimate ⟹ MIN ⟹ QG ⟹ GoldbachEventual (Lean front door)', 'PROVED', 'The conditional chain, kernel-checked. Estimate is an explicit open hypothesis, never an axiom.'],
   ['Binary Goldbach', 'OPEN', 'Conjectured since 1742. NOT proved — here or anywhere.'],
 ];
 
@@ -72,7 +77,7 @@ export default function Page() {
       {/* ---------- Derivation ---------- */}
       <section className="board-section" id="derivation">
         <div className="board-inner">
-          <span className="kicker">The derivation · ten boards</span>
+          <span className="kicker">The derivation · twelve boards</span>
           <h2>From a pair of primes to one inequality —<br />and where every route stops.</h2>
           <Blackboard />
         </div>
@@ -100,7 +105,9 @@ export default function Page() {
           <p className="board-footnote">
             Sources: DYAS research reports, 13–14 December 2026 — rough-complement,
             Liouville-limit, minimum-theorem, parity-duality, bilinear-closure,
-            Directive 05 (POS), Directive 12 (geometry), Directive 13 (AVG-MAIN).
+            Directive 05 (POS), Directive 12 (geometry), Directive 13 (AVG-MAIN),
+            Directive 15 (spectral reciprocity / NEG-MOLL), Directive 16
+            (μ₄⁺, FI calibration, U³ experiment, Lean front door).
             Every claim in them is labelled; the labels above are theirs.
           </p>
         </div>
@@ -222,8 +229,9 @@ export default function Page() {
                 Certificate checking, plainly: one explicit pair (p, q) per n, verified
                 p + q = n and primality in the kernel, turns a program&rsquo;s say-so into
                 a kernel-checked fact <em>about the finite range</em> — and nothing beyond it.
-                Research Lean: 659 theorems and 311 definitions across 23 content
-                modules, plus 45 theorems in the formalisation leg. It certifies exact
+                Research Lean: 737 theorems and 335 definitions across 25 content
+                modules (counted by grep '^theorem' / '^def' per module, Index/Audit
+                excluded), plus 45 theorems in the formalisation leg. It certifies exact
                 identities and implication chains on the board with analytic inputs as
                 explicit hypotheses, never as axioms. The claim-by-claim index maps
                 every report and site claim to a theorem, hypothesis, or text-only

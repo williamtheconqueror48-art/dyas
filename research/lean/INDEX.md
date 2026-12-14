@@ -1,4 +1,4 @@
-# DYAS research archive — consolidated claim index (Directive 14)
+# DYAS research archive — consolidated claim index (Directives 14–16)
 
 Claim → Lean theorem / hypothesis definition / text-only with reason.
 Status labels are the reports' own; open analytic estimates are
@@ -51,10 +51,10 @@ separate `formalisation/` library (kernel verification to 10000,
 | `research/liouville-limit-compute.md` | `Statements` | `DyasStatements.VerifiedToBound` | compute VERIFIED-TO-BOUND in report; no limit proved |
 | `research/liouville-dispersion.md` | `Statements` | `DyasStatements.DispersionEstimate` | dispersion estimate OPEN |
 | `research/minimum-theorem.md` | `MinimumTheorem + Statements` | `DyasMinimum.min_implies_G_ge`, `DyasMinimum.min_implies_eta_gt_one`, `DyasMinimum.eta_gt_one_implies_min`, `DyasMinimum.frontier_implies_min`, `DyasStatements.MinStatement` | MIN OPEN; implications PROVED |
-| `research/objective-attempt.md` | `ObjectiveAttempt + MinimumTheorem` | `DyasObjective.LFull_eq`, `DyasObjective.LFull_eq_Lscript_add_LUpper`, `DyasObjective.window_Lscript_eq`, `DyasMinimum.mean_add_deviation_implies_pointwise` | exact identities PROVED; MIN OPEN |
+| `research/objective-attempt.md` | `ObjectiveAttempt + MinimumTheorem + FrontDoor` | `DyasObjective.LFull_eq`, `DyasObjective.LFull_eq_Lscript_add_LUpper`, `DyasObjective.window_Lscript_eq`, `DyasMinimum.mean_add_deviation_implies_pointwise`, `DyasFrontDoor.Estimate`, `DyasFrontDoor.concrete_estimate_implies_goldbach`, `DyasFrontDoor.five_forms_sufficient`, `DyasFrontDoor.min_iff_form5_of_R_bounds` | exact identities + Estimate→MIN→QG→Goldbach chain PROVED conditional; five forms §7 sufficient, converses only modulo stated side inputs; MIN/Estimate OPEN |
 | `research/objective-spectral.md` | `Statements` | `DyasStatements.SpectralEstimate`, `DyasStatements.OperatorNormHypothesis` | spectral bound OPEN |
 | `research/objective-variation-band.md` | `FourthMoment + Statements` | `DyasFourthMoment.window_all_le_of_mu4plus_lt`, `DyasStatements.VariationEstimate` | finite implication PROVED; variation estimate OPEN |
-| `research/objective-novel.md` | `AlphaIdentity + Statements` | `DyasAlpha.weighted_rough_sum_decomp`, `DyasAlpha.alt_weighted_eq`, `DyasStatements.NovelWeightEstimate` | weighted identities PROVED; no weight closes MIN (report) |
+| `research/objective-novel.md` | `AlphaIdentity + Statements + FrontDoor` | `DyasAlpha.weighted_rough_sum_decomp`, `DyasAlpha.alt_weighted_eq`, `DyasStatements.NovelWeightEstimate`, `DyasFrontDoor.coeffObjective_ge_L`, `DyasFrontDoor.coeff_necessity_cS`, `DyasFrontDoor.convex_combination_cap` | weighted identities + finite LP domination/countermodels PROVED; analytic LP duality MODEL/text-only; no weight closes MIN (report) |
 | `research/objective-lean-impossibility.md` | `ObjectiveAttempt + RouteFragments + Statements` | `DyasObjective.ROrd_sub_LFull`, `DyasRoutes.parity_indistinguishable`, `DyasStatements.method_class_cannot_prove` | identities + method-class shape PROVED |
 | `research/objective-compute.md` | `Statements` | `DyasStatements.VerifiedToBound` | compute VERIFIED-TO-BOUND/sampled in report |
 | `research/fourth-moment.md` | `FourthMoment + Statements` | `DyasFourthMoment.markov4_gt`, `DyasStatements.FourthMomentEstimate` | finite Markov PROVED; μ₄ estimate OPEN |
@@ -104,6 +104,9 @@ separate `formalisation/` library (kernel verification to 10000,
 | `research/directive13-C-literature-lean.md` | `Directive13 + Us2Interface` | `DyasDirective13.Us2DoublePrime13`, `DyasUs2.Us2Expansion` | literature audit TEXT-ONLY; old US2 hazard flagged: implication true, hypothesis unsatisfiable literal form |
 | `research/directive13-avg-main.md` | `Directive13` | `DyasDirective13.G1Hypothesis`, `DyasDirective13.G2Hypothesis`, `DyasDirective13.LayerHypothesis13`, `DyasDirective13.AvgMain13`, `DyasDirective13.avgMain_no_fixed_N`, `DyasDirective13.primorial_remainder_sharp` | AVG-MAIN CONDITIONAL on US2''+LAYER; G1/G3 OPEN, G2 DERIVABLE, all HYPOTHESIS; coefficient algebra PROVED; no fixed-N consequence PROVED shape |
 
+| `research/directive15-spectral-reciprocity.md` (+ A/B/C fragments) | `Directive15` | `DyasDirective15.min_of_missSpec`, `DyasDirective15.missSpec_of_min`, `DyasDirective15.ratio_one_not_quarter`, `DyasDirective15.worst_piece_always_overshoots`, `DyasDirective15.joint_cancellation_is_extra_input`, `DyasDirective15.twist_test` | MISS-SPEC/NEG-MOLL OPEN hypothesis; equivalence to MIN modulo main term + ratio/overshoot/twist finite algebra PROVED; spectral estimates TEXT-ONLY; factor 14.04 unchanged |
+| `research/directive16-mu4-u3-lean.md` (+ A/B/C fragments, U³ data/script) | `FrontDoor + FourthMomentExhausted` | `DyasFrontDoor.Estimate`, `DyasFrontDoor.concrete_estimate_implies_goldbach`, `DyasFrontDoor.five_forms_sufficient`, `DyasFrontDoor.min_false_at_twist` | μ₄⁺=o(1/M) OPEN (implication to MIN PROVED, majorants restate); FI(B) OPEN calibration, literal G~C₂W does not give MIN; U³ parity-blind CLOSED (compute VERIFIED-TO-BOUND); Estimate→MIN→QG→GoldbachEventual chain PROVED conditional |
+
 ## Site claims → Lean (`app/page.js`, `README.md`, calculator, compute)
 
 | Site claim | Lean | Status |
@@ -122,7 +125,7 @@ separate `formalisation/` library (kernel verification to 10000,
 | MIN OPEN pointwise, chain G ≥ -L ≥ cW > 0 | `DyasSiteClaims.MinSite`, `site_chain_min_implies_quantitative` | MIN hypothesis; implication PROVED |
 | Identities R=G+S, 2G=R-L kernel-checked | `DyasRough.rough_eq_goldbach_add_semiprime`, `DyasLiouville.two_mul_G_eq_R_sub_Lscript` | PROVED (research Lean) |
 | Heuristic limit -0.20257, separation centres, ratio 2.44 | `DyasSiteClaims.heuristic_limit_negative`, `separation_centres` | conditional arithmetic PROVED; values HEURISTIC |
-| Averaged PROVED, wrong quantifier; Pintz exceptional set | `DyasSiteClaims.AveragedLiterature`, `averaged_not_pointwise_site` | literature statement only; non-implication shape PROVED |
+| Averaged ℒ (Pintz) PROVED in literature, wrong quantifier — distinct from AVG-MAIN, which is CONDITIONAL on US2″+LAYER | `DyasSiteClaims.AveragedLiterature`, `averaged_not_pointwise_site`, `DyasDirective13.AvgMain13` | literature statement only; non-implication shape PROVED; AVG-MAIN hypothesis |
 | Provable \|L\| ≤ 2.6406 W sign unknown | `DyasSiteClaims.ProvablePointwiseBound`, `four_C2_approx` | sieve/literature hypothesis; constant arithmetic PROVED |
 | Type-I ceiling 0.9152, EH 0.9152 vs 1.3203 | `DyasSiteClaims.typeI_ceiling_arithmetic` | conditional arithmetic PROVED; sieve content TEXT-ONLY |
 | Spectral MISS-SPEC OPEN | `DyasSiteClaims.MissSpecHypothesis` | hypothesis definition |
@@ -130,8 +133,11 @@ separate `formalisation/` library (kernel verification to 10000,
 | Compute L/W sampled at 10^9, drift, HL ratio, min-prime max | — | TEXT-ONLY: sampled/floating computation in compute/reports, no exact finite statement to kernel-check |
 | Timeline / prior-art rows | — | TEXT-ONLY: cited literature history |
 
-## Counts (Directive 14, this library)
+## Counts (Directives 15–16, this library)
 
-See `README.md` in this directory for the module table and counts
-regenerated at build time. Formalisation leg counts are in
-`../../formalisation/status.json` (45 theorems, bound 10000).
+Research library: 737 theorems, 335 definitions across 25 content modules
+(plus Index/Audit), counted by `grep -c '^theorem'` / `grep -c '^def'` per
+module (additionally 2 lemmas, 5 abbreviations, 1 inductive). See
+`README.md` in this directory for the module table. Formalisation leg
+counts are in `../../formalisation/status.json` (45 theorems, bound
+10000). Goldbach, MIN and unconditional AVG-MAIN are NOT proved.

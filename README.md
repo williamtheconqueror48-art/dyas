@@ -25,9 +25,26 @@ R(N) is the rough count, G(N) the unordered Goldbach count, and
 W(N) = (N/log²N)·∏_{odd ℓ|N} (ℓ−1)/(ℓ−2). Since R = G + S and ℒ = S − G
 (S = semiprime complements), 2G = R − ℒ and G ≥ −ℒ ≥ c·W > 0 would follow —
 quantitative Goldbach. Status, labelled exactly: OPEN pointwise; heuristic
-limit ℒ/W → C₂(ln 2 − 1) = −0.20257; averaged version PROVED; provable
-pointwise |ℒ| ≤ 2.6406·W, sign unknown; compute ℒ/W = −0.24546 sampled at
-10⁹. Goldbach is NOT proved. See the Objective section on the site.
+limit ℒ/W → C₂(ln 2 − 1) = −0.20257; AVG-MAIN (averaged S_main/W) CONDITIONAL
+on US2″ + LAYER, not proved unconditionally; provable pointwise
+|ℒ| ≤ 2.6406·W, sign unknown; compute ℒ/W = −0.24546 sampled at 10⁹.
+Goldbach, MIN and unconditional AVG-MAIN are NOT proved.
+
+Two live routes, both OPEN and neither close: (1) spectral reciprocity via
+NEG-MOLL, a signed λ-weighted negative moment with a short
+family^(1/4) mollifier plus tail replacement (mollifier/family ratio 1 vs
+≈1/4 needed; factor 14.04 from the sign; no Motohashi identity for λ);
+(2) the one-sided fourth moment μ₄⁺(f₀) = o(1/M), f = ℒ/W (implication to
+MIN proved; two-sided form heuristically false by drift). Friedlander–
+Iwaniec axiom (B) is calibration only — literal G ~ C₂W alone would not give
+MIN. The U³ statistic on rough complements was computed against the parity
+twist and a shuffle null: parity-blind, closed. Lean front door
+(`research/lean/DyasResearch/FrontDoor.lean`): a single `Estimate : Prop`
+with kernel-checked Estimate → MIN → QG → GoldbachEventual; Estimate is an
+explicit open hypothesis, never an axiom. Research Lean: 737 theorems,
+335 definitions, 25 content modules (grep '^theorem' / '^def' per module,
+Index/Audit excluded), plus 45 theorems in the formalisation leg. See the
+blackboard and ledger on the site.
 
 ## Calculator
 
