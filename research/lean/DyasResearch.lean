@@ -15,3 +15,13 @@ import DyasResearch.MobiusBilinear
 import DyasResearch.Index
 import DyasResearch.Audit
 import DyasResearch.BilinearClosure
+import DyasResearch.PosTheorem
+import DyasResearch.Us2Interface
+import DyasResearch.BivariateAudit
+import DyasResearch.Directive09
+import DyasResearch.Directive11
+import DyasResearch.Directive06
+import DyasResearch.Directive10
+import DyasResearch.Directive12
+import DyasResearch.Directive13
+import DyasResearch.SiteClaims

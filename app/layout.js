@@ -7,17 +7,17 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://dyas-one.vercel.app'),
   title: 'DYAS — Goldbach, made checkable',
   description:
-    'DYAS (δυάς, pair): every even number, a pair of primes — the frontier, measured. The Goldbach comet computed, partitions searchable, statements formalised in Lean 4. Verification to a bound is labelled as such; the binary conjecture is not proved, and this site never says it is.',
+    'DYAS (δυάς, pair): Goldbach written on one blackboard — rough complement, Liouville sign, the minimum theorem MIN, POS masses, bilinear form, parity twist, averaged theorem, geometry kills — every line labelled PROVED, CONDITIONAL, OPEN or FALSIFIED. Binary Goldbach is not proved, and this site never says it is.',
   openGraph: {
     title: 'DYAS — Goldbach, made checkable',
-    description: 'Every even number, a pair of primes. The comet, the frontier, the formalisation — measured, labelled, checkable.',
+    description: 'Every even number, a pair of primes. The derivation on one board — labelled PROVED, CONDITIONAL, OPEN, FALSIFIED.',
     type: 'website',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'DYAS — the weighted Goldbach correlation formula in white on pitch black' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'DYAS — Goldbach, made checkable',
-    description: 'Every even number, a pair of primes — the frontier, measured.',
+    description: 'Every even number, a pair of primes — the derivation, labelled. Goldbach is NOT proved.',
     images: ['/og.png'],
   },
 };
@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Anek+Latin:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600&family=Anek+Latin:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -38,14 +38,12 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <a className="wordmark" href="/">DYAS<span className="greek">δυάς</span></a>
             <nav>
-              <a href="/#objective">Objective</a>
+              <a href="/#derivation">Derivation</a>
+              <a href="/#status">Status</a>
               <a href="/#calculator">Calculator</a>
-              <a href="/#comet">Comet</a>
-              <a href="/#search">Partitions</a>
+              <a href="/#evidence">Evidence</a>
               <a href="/#formalisation">Formalisation</a>
               <a href="/#known">Known results</a>
-              <a href="/#findings">Findings</a>
-              <a href="/#method">Method</a>
             </nav>
             <span className="label snap">{bound ? `Verified to ${Number(bound).toLocaleString('en-IN')}` : 'Frontier pending'}</span>
             <a className="github" href="https://github.com/williamtheconqueror48-art/dyas"
@@ -60,11 +58,11 @@ export default function RootLayout({ children }) {
         <footer className="site">
           <div className="wrap">
             <p>
-              DYAS measures the Goldbach frontier; it does not move the proof frontier.
-              Binary Goldbach remains <strong>CONJECTURED</strong>. Everything computed here is
-              labelled VERIFIED-TO-BOUND, everything from the Hardy–Littlewood heuristic
-              PREDICTED, and only kernel-checked Lean statements and cited literature
-              theorems are labelled PROVED. Code and site text MIT-licensed.
+              DYAS writes the Goldbach attack on one board; it does not prove Goldbach.
+              Binary Goldbach remains <strong>OPEN</strong>. Only kernel-checked Lean
+              statements and cited literature theorems are labelled PROVED; conditional
+              chains keep their hypotheses visible; falsified routes stay on the board,
+              struck through. Code and site text MIT-licensed.
             </p>
             <p className="mono">δυάς · every even number, a pair of primes</p>
           </div>

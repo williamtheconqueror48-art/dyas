@@ -17,7 +17,8 @@ lake build        # builds DyasResearch root: all modules + Index + Audit
 ```
 
 `DyasResearch/Index.lean` `#check`s every headline declaration (the
-report → declaration map is `INDEX.md` in this directory);
+report → declaration map is `INDEX.md` in this directory, all 75
+reports + site claims);
 `DyasResearch/Audit.lean` `#print axioms` on headline theorems of
 every module — standard axioms only (`propext`, `Classical.choice`,
 `Quot.sound`, or subsets).
@@ -38,8 +39,19 @@ every module — standard axioms only (`propext`, `Classical.choice`,
 | `ParityDuality` | μ/λ expansions (finite checks + hypothesis form), exact dualisation, gcd sign collapse | parity-duality* |
 | `Statements` | statement/interface layer: MIN, separation, BL1, operator/Hypothesis S, route estimates, Liouville limit, averaged≠pointwise | all reports |
 | `MobiusBilinear` | generic bilinear interface (insufficient: no α/a=1/dyadic) + exact §9 interface: `alphaCoeff`, a=1 `bilinearBlock`, `BilinearMainBound`/`BilinearTailEstimate` hypotheses, `min_of_bilinear_main_tail`, `quantitative_of_bilinear` | mobius-bilinear |
-| `Index` | `#check` headline index | INDEX.md |
-| `Audit` | `#print axioms` headline audit | — |
+| `BilinearClosure` | gcd claim false, diagonal, decomposition, tail/square, conditional chain | bilinear-closure, directive04 |
+| `PosTheorem` | POS decomposition interface, BIL-MAIN/MIN conditional | directive05-pos |
+| `Us2Interface` | US2 expansion interface (literal form later falsified), principal lemma implication | directive06/07 |
+| `BivariateAudit` | local factorisation skeleton vs literal-kernel counterexample | directive08 |
+| `Directive09` | coefficient dictionary, restricted Type-II equivalence | directive09 |
+| `Directive11` | finite Fourier kernel, twist insufficiency, major/minor implication | directive11 |
+| `Directive06` | D=P-E cancellation, four quantifier levels, finite Markov/Chebyshev | directive06 + missions |
+| `Directive10` | US2-Uniform falsification algebra, US2'' hypothesis | directive10 |
+| `Directive12` | Gaussian norm, function-field, spectral blindness/mixing | directive12 |
+| `Directive13` | h_Q convolution, coefficient algebra, US2''+LAYER conditional assembly | directive13 |
+| `SiteClaims` | site/compute/calculator claim interfaces | app/page.js, README, calculator |
+| `Index` | `#check` headline index (all modules) | INDEX.md |
+| `Audit` | `#print axioms` headline audit (all modules) | — |
 
 ## Dependency graph
 
@@ -80,3 +92,15 @@ diagonal-minus-odd-energy decomposition) in finite dimensions over
 ℚ. It does not model characters, L-functions, or the norm bound
 ‖T_N‖ = o(𝔖(N)), which remains the open/circular input recorded as
 `DyasStatements.OperatorNormHypothesis` / `HypothesisS`.
+
+## Counts (Directive 14)
+
+Research library: 659 theorems, 311 definitions/abbreviations across
+23 content modules (plus Index/Audit), Lean 4.36.0 core only.
+Directive 14 added Directive06 (26 thm), Directive10 (21),
+Directive12 (23), Directive13 (23), SiteClaims (18) = 111 theorems,
+and brought BilinearClosure/PosTheorem/Us2Interface/BivariateAudit/
+Directive09/Directive11 into Index/Audit. Formalisation leg
+(`../../formalisation/`): 45 theorems, kernel verification to 10000.
+Goldbach / MIN / separation / AVG-MAIN unconditional are NOT proved;
+every analytic estimate is an explicit hypothesis definition.
