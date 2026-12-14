@@ -23,6 +23,7 @@ import DyasResearch.Statements
 import DyasResearch.MobiusBilinear
 import DyasResearch.FrontDoor
 import DyasResearch.Directive15
+import DyasResearch.Directive17
 
 /-
   Index.lean — headline declaration index for the DYAS research
@@ -496,3 +497,54 @@ import DyasResearch.Directive15
 #check @DyasDirective15.twist_test
 #check @DyasDirective15.constants_audit
 #check @DyasDirective15.saving_gaps
+
+-- directive17: strength separation / negative logic (41 theorems)
+#check @DyasDirective17.MinAtMargin
+#check @DyasDirective17.MissSpec
+#check @DyasDirective17.MainIdentified
+#check @DyasDirective17.ShortMoment
+#check @DyasDirective17.TailClause
+#check @DyasDirective17.NegMoll
+#check @DyasDirective17.Mu4Plus
+#check @DyasDirective17.min_iff_exists_margin
+#check @DyasDirective17.missSpec_eq_directive15
+#check @DyasDirective17.negMoll_iff_and
+#check @DyasDirective17.negMoll_short
+#check @DyasDirective17.negMoll_tail
+#check @DyasDirective17.minAtMargin_of_missSpec
+#check @DyasDirective17.missSpec_of_minAtMargin
+#check @DyasDirective17.missSpec_iff_minAtMargin
+#check @DyasDirective17.missSpecExists_iff_min
+#check @DyasDirective17.combined_of_negMoll
+#check @DyasDirective17.errorEstimate_mono
+#check @DyasDirective17.minAtMargin_of_negMoll
+#check @DyasDirective17.min_of_negMoll
+#check @DyasDirective17.combined_of_minAtMargin
+#check @DyasDirective17.combined_iff_minAtMargin
+#check @DyasDirective17.tail_bound_of_bounds
+#check @DyasDirective17.le_neg_mul_of_le
+#check @DyasDirective17.neg_mul_le_of_le
+#check @DyasDirective17.div_nonneg_of_nonneg
+#check @DyasDirective17.tailClause_of_min_of_short_lower
+#check @DyasDirective17.min_const_neg
+#check @DyasDirective17.not_min_const_pos
+#check @DyasDirective17.errorEstimate_const
+#check @DyasDirective17.not_errorEstimate_const
+#check @DyasDirective17.mainIdentified_const
+#check @DyasDirective17.tail_alone_not_implies_min
+#check @DyasDirective17.short_alone_not_implies_min
+#check @DyasDirective17.min_not_implies_short
+#check @DyasDirective17.min_not_implies_tail
+#check @DyasDirective17.exists_nat_gt_rat
+#check @DyasDirective17.min_no_short_allowance
+#check @DyasDirective17.negMoll_strictness_summary
+#check @DyasDirective17.min_of_mu4Plus
+#check @DyasDirective17.min_not_implies_mu4Plus_prescribed
+#check @DyasDirective17.mu4Plus_singleton_of_min
+#check @DyasDirective17.mu4Plus_strictness_summary
+#check @DyasDirective17.mu4two
+#check @DyasDirective17.posPart_pow4_le
+#check @DyasDirective17.sumPos4_le_sum_pow4
+#check @DyasDirective17.mu4plus_le_mu4two
+#check @DyasDirective17.mu4plus_strictly_weaker
+#check @DyasDirective17.strength_lattice_summary

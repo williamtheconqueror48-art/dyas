@@ -51,6 +51,7 @@ every module — standard axioms only (`propext`, `Classical.choice`,
 | `SiteClaims` | site/compute/calculator claim interfaces | app/page.js, README, calculator |
 | `Directive15` | spectral-route adversarial audit: coefficient sums, twist, MISS-SPEC equivalence | directive15 |
 | `FrontDoor` | canonical single `Estimate : Prop`, chain Estimate → MIN → QG → eventual Goldbach, five forms (objective-attempt §7), twist/LP no-go finite shadows | directive16-C, objective-attempt, objective-novel |
+| `Directive17` | strength-separation negative logic: MISS-SPEC ⇔ MIN modulo side inputs, literal NEG-MOLL retired, NEG-MOLL* strictly stronger, μ₄⁺ implication, countermodels | directive17 |
 | `Index` | `#check` headline index (all modules) | INDEX.md |
 | `Audit` | `#print axioms` headline audit (all modules) | — |
 
@@ -94,16 +95,16 @@ diagonal-minus-odd-energy decomposition) in finite dimensions over
 ‖T_N‖ = o(𝔖(N)), which remains the open/circular input recorded as
 `DyasStatements.OperatorNormHypothesis` / `HypothesisS`.
 
-## Counts (Directive 16 fragment C)
+## Counts (Directive 17)
 
-Research library: 737 theorems, 335 definitions across
-25 content modules (plus Index/Audit), Lean 4.36.0 core only
+Research library: 778 theorems, 343 definitions across
+26 content modules (plus Index/Audit), Lean 4.36.0 core only
 (counted by `grep -c '^theorem'` / `grep -c '^def'` per module;
 additionally 2 lemmas, 5 abbreviations, 1 inductive). Directive 14 added Directive06 (26 thm), Directive10 (21),
 Directive12 (23), Directive13 (23), SiteClaims (18) = 111 theorems,
 and brought BilinearClosure/PosTheorem/Us2Interface/BivariateAudit/
 Directive09/Directive11 into Index/Audit. Directive15 (30 thm) and
-FrontDoor (45 thm, 19 defs, Directive 16 fragment C) followed. Formalisation leg
+FrontDoor (45 thm, Directive 16 fragment C) and Directive17 (41 thm, 8 defs; strength-separation negative logic, integrated into root/Index/Audit) followed. Formalisation leg
 (`../../formalisation/`): 45 theorems, kernel verification to 10000.
-Goldbach / MIN / separation / AVG-MAIN unconditional are NOT proved;
+Goldbach / MIN / QG / separation / AVG-MAIN unconditional are NOT proved;
 every analytic estimate is an explicit hypothesis definition.

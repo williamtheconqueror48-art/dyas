@@ -1,0 +1,765 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[protrusion=true,expansion=false]{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{model}[theorem]{Model}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cU}{\mathfrak{U}}
+\newcommand{\cS}{\mathfrak{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\MIN}{\mathrm{MIN}}
+\newcommand{\QG}{\mathrm{QG}}
+\newcommand{\GB}{\mathrm{GB}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Negative logic of a Goldbach target]{The Negative Logic of a Goldbach Target:\\
+Strength Separation for the Rough-Complement Sign}
+\author{DYAS Project}
+\address{Independent research project}
+\urladdr{https://github.com/williamtheconqueror48-art/dyas}
+\date{14 December 2026}
+\subjclass[2020]{11P32, 11N35, 11M06, 03B30}
+\keywords{Goldbach problem, parity problem, sieve methods, spectral reciprocity,
+mollified moments, strength separation, Lean~4}
+
+\begin{document}
+\begin{abstract}
+For even $N$ let $G(N)$ count prime complements $p\le N/2$ with $N-p$ prime,
+let $S(N)$ count prime complements for which $N-p$ is a product of two
+primes both exceeding $N^{1/3}$, and put $R=G+S$, $\cL=S-G$.  Roughness
+forces the exact identity $R=G+S$, hence $2G=R-\cL$.  Hardy--Littlewood
+heuristics predict $\cL/W\to -\kappa_0$, where
+$W(N)=N\log^{-2}N\prod_{\ell\mid N,\,\ell>2}(\ell-1)/(\ell-2)$ and
+$\kappa_0=C_2(1-\ln 2)=0.2025725\ldots$  We survey the logical geography
+around the open one-sided target $\MIN$: $\cL(N)\le -cW(N)$ for all large
+even $N$ and some fixed $c>0$.  $\MIN$ implies quantitative Goldbach
+$\QG$ ($G\ge cW$), but $\QG$ is logically weaker, so any claim that
+$\MIN$ is ``the weakest sufficient target'' without qualification is
+false.  The precise statement is scoped: within the class of
+$\MIN$-implying targets, relative to a fixed side-input package, no
+strictly weaker target exists; every sufficient target is equivalent to
+$\MIN$ or strictly stronger.  We make this tautology do work.  The margin
+form of the spectral target MISS-SPEC is equivalent to $\MIN$ modulo an
+explicit assembly package; a literal short-mollifier target NEG-MOLL is
+insufficient and incomparable with $\MIN$, being satisfied by a parity
+twist countermodel, and must be retired rather than renamed; its repaired
+form NEG-MOLL$^*$ is strictly stronger; a one-sided fourth-moment target
+$\mu_4^+=o(1/M)$ is strictly stronger than $\MIN$ and incomparable with
+NEG-MOLL$^*$; and an exact conditional hypothesis H4, a signed four-point
+Hardy--Littlewood--Chowla correlation with relative error $o(1/x)$, would
+imply $\MIN$ at a precisely stated price.  We record the parity-twist
+countermodel, a linear-programming duality showing that all Type-I totals
+and switching caps together cannot improve the trivial bound, and a
+no-go principle for exact reindexings.  The averaged main term is
+conditional in the form developed here and has no fixed-$N$ consequence.
+Nothing in this paper proves $\MIN$, $\QG$, or Goldbach.  The implication
+lattice, countermodels, and front-door interface are kernel-checked in
+Lean~4 (778 research theorems, 343 definitions, 26 modules, plus 45
+formalisation-leg theorems; analytic inputs appear only as hypotheses).
+We close with two unproved research proposals, stated with falsifiable
+twist tests and no claims: a positive-density/restricted-$N$ $\mu_4$
+programme, and a direct sign-definite anti-concentration attack on $\QG$.
+\end{abstract}
+\maketitle
+
+\section{Introduction: what a negative survey can prove}
+
+This is a survey of obstructions, equivalences, and exact prices.  Its
+subject is not a proof of Goldbach's conjecture, which remains open, nor
+of any of the quantitative targets below.  Its subject is the
+\emph{negative logic} of one particular target: which statements would
+suffice, which are equivalent, which are strictly stronger than they
+appear, which are incomparable, and which proposed shortcuts are
+satisfied by an explicit countermodel and therefore cannot work at all.
+
+The target arises from splitting prime complements of an even integer
+$N$ according to the arithmetic nature of the complementary summand.
+Because a rough integer below $N$ with no prime factor $\le N^{1/3}$ has
+at most two prime factors, the complementary summand is either prime or
+a semiprime with both factors large.  The difference of the two counts
+has a predicted negative sign, with margin $\kappa_0 W(N)$,
+$\kappa_0=C_2(1-\ln2)$.  Proving that sign with any fixed fraction of
+the margin, uniformly in $N$, is the statement $\MIN$ below.  It is
+stronger than quantitative Goldbach and weaker than the full
+Hardy--Littlewood asymptotic.  The DYAS project developed this target
+through a sequence of internal directives; this paper consolidates the
+strength-separation audit (Directive~17), the parity-duality audit, and
+the linear-programming duality, and places them against the standard
+literature \cite{Chen1973,Helfgott2013,FriedlanderIwaniec1998,
+Bombieri1974,Motohashi1997}.
+
+Three distinctions organise everything that follows.
+
+\begin{enumerate}
+\item \textbf{Statement strength versus proof difficulty.}  A statement
+can be logically stronger than $\MIN$ while containing a piece that
+looks tractable, and a scale-weak-looking bound can be logically
+incomparable with $\MIN$.  Conflating the two is the single most common
+error in target selection, and one proposed target below died of it.
+\item \textbf{Quantifier.}  $\MIN$ requires every large even $N$,
+one-sided, with constant-factor margin.  Averaged, almost-all,
+family-averaged, and exceptional-set results --- however deep --- control
+a different quantifier.  Pintz's exceptional-set bound
+$E(X)<X^{0.72}$ \cite{Pintz2018} and Chen's $1+2$ theorem
+\cite{Chen1973} are landmarks at their quantifiers; neither speaks to a
+specified $N$.
+\item \textbf{The twist test.}  Every proposed sufficient input must be
+false on the parity-twist countermodel of \S\ref{sec:twist}, in which
+$G'=0$ and $S'=0.9152\,W$.  An input true on the twist cannot imply
+$\MIN$, whatever its provenance.  This test is cheap, mechanical, and
+has killed more candidate targets than any estimate in the project.
+\end{enumerate}
+
+Status labels are used throughout: \textsc{proved} (elementary or
+kernel-checked implication, or cited literature), \textsc{conditional}
+(implication proved, hypothesis open), \textsc{open}, \textsc{heuristic},
+and \textsc{model} (an abstract countermodel in a specified class; it
+shows no implication follows from the stated inputs, and is not an
+arithmetic counterexample).  We flag at the outset the correction that
+motivates the scoping in \S\ref{sec:logic}: $\QG$ is a strictly weaker
+sufficient target for Goldbach than $\MIN$, so ``no weaker target
+exists'' is false unscoped.  The true statement concerns
+$\MIN$-implying targets relative to a fixed side-input package.
+
+\section{The rough complement and its targets}\label{sec:targets}
+
+\subsection{Exact decomposition}
+Let $N$ be even and large, $z=N^{1/3}$.  Define
+\begin{align*}
+G(N)&=\#\{p\le N/2:\ p\ \text{prime},\ N-p\ \text{prime}\},\\
+S(N)&=\#\{p\le N/2:\ p\ \text{prime},\ N-p=rs,\ r,s\ \text{prime},\ z<r\le s\},\\
+R(N)&=\#\{p\le N/2:\ p\ \text{prime},\ \ell\nmid N-p\ \text{for all primes }\ell\le z\},\\
+\cL(N)&=S(N)-G(N).
+\end{align*}
+If $m<N$ has no prime factor $\le z=N^{1/3}$ then $\Omega(m)\le2$, since
+three factors each exceeding $z$ would multiply to more than $N$; and
+$m=1$ does not occur for $p\le N/2<N-1$.  Hence, exactly
+[\textsc{proved}],
+\begin{equation}\label{eq:decomp}
+R=G+S,\qquad \cL=S-G,\qquad 2G=R-\cL.
+\end{equation}
+Equivalently, with $\lambda$ the Liouville function and $\rho_N$ the
+roughness indicator, $\cL(N)=\sum_{p\le N/2}\rho_N(N-p)\lambda(N-p)$:
+the sign of $\cL$ is a parity statement about rough complements.  This
+is why the parity problem of sieve theory \cite{HalberstamRichert1974}
+is not an analogy here but the literal obstruction.
+
+Set
+\[
+W(N)=\frac{N}{\log^2 N}\prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2},
+\qquad
+C_2=\prod_{\ell>2}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)=0.6601618\ldots,
+\qquad
+\kappa_0=C_2(1-\ln2)=0.2025725\ldots
+\]
+
+\subsection{Heuristic main terms}
+$G$ and $S$ carry the same singular series
+$\cS(N)=2C_2\prod_{\ell\mid N,\ell>2}(\ell-1)/(\ell-2)$, so
+$\cS(N)N=2C_2W(N)\log^2N$ [\textsc{proved} arithmetic; assembly
+\textsc{heuristic}, in the tradition of \cite{HardyLittlewood1923}].
+The density integrals differ: $G\approx \cS(N)N/(2\log^2N)=C_2W$, while
+parametrising the small semiprime factor $r=N^u$, $u\in(1/3,1/2]$,
+\[
+S\approx \cS(N)\frac{N}{2\log^2N}\int_{1/3}^{1/2}\frac{du}{u(1-u)}
+=\cS(N)\frac{N\ln2}{2\log^2N}=C_2\ln2\,W,
+\]
+since $\int_{1/3}^{1/2}du/(u(1-u))=\ln2$.  Thus [\textsc{heuristic}
+pointwise]
+\begin{equation}\label{eq:heur}
+\frac{G}{W}\to C_2,\qquad \frac{S}{W}\to C_2\ln2=0.4575893\ldots,\qquad
+\frac{R}{W}\to C_2(1+\ln2)=1.1177511\ldots,\qquad
+\frac{\cL}{W}\to-\kappa_0.
+\end{equation}
+The entire negative sign is the inequality $\ln2<1$: rough semiprime
+complements are a factor $\ln2$ as numerous as prime complements at the
+same scale.  A finite-$N$ drift model $\cL/W\approx-\kappa_0-0.709/\log N$
+is consistent with computation (sampled $\cL/W\approx-0.243$ at $10^9$;
+finite verification only, proving nothing for unsampled $N$).
+
+What is proved is the centre on average and almost everywhere; the
+pointwise statement is open.  In the form developed by DYAS, the
+averaged main term (AVG-MAIN)
+\[
+\frac2X\sum_{\substack{X\le N\le2X\\N\ \mathrm{even}}}\frac{S_{\mathrm{main}}(N)}{W(N)}
+=-C_2(1-\ln2)+O\!\left(\frac{\log\log X}{\log X}\right)
+\]
+is \textsc{conditional} on two named, unexecuted hypotheses
+(US2$''$ and LAYER) plus Siegel--Walfisz ineffectivity.  Even if proved
+unconditionally, an average permits an exceptional set containing any
+specified $N$; it has no fixed-$N$ consequence.  We therefore treat
+AVG as background calibration, never as an input to $\MIN$.
+
+\subsection{The target lattice}
+\begin{definition}[$\MIN$, $\QG$, $\GB$]
+$\MIN$: there exist $c\in(0,\kappa_0)$ and $N_0$ such that
+$\cL(N)\le -cW(N)$ for all even $N\ge N_0$ [\textsc{open}].
+$\QG$: there exist $c>0$, $N_0$ with $G(N)\ge cW(N)$ for all even
+$N\ge N_0$ [\textsc{open}].
+$\GB$: every even $N\ge4$ is a sum of two primes [\textsc{open}].
+\end{definition}
+$\MIN$ is equivalently $\limsup_{N\ \mathrm{even}}\cL(N)/W(N)<0$: no
+rate, no limit, any $c>0$.  From \eqref{eq:decomp} and the proved bound
+$R\le 2.6406\,W$ (limsup form; Type-I sieve plus switching), $\MIN$
+implies $\QG$ with a comparable constant, and $\QG$ implies $\GB$ for
+large $N$ [\textsc{proved} implications].  The converse fails at the
+level of identities: $\QG$ is compatible with $S/W$ large and
+$G-S$ negative [\textsc{model}].  Hence
+\[
+(\text{Hardy--Littlewood limit})\ \Rightarrow\ \MIN\ \Rightarrow\ \QG\
+\Rightarrow\ \GB,
+\]
+with no reverse implication derivable from \eqref{eq:decomp} and known
+bounds.  For calibration: the ternary problem is solved
+\cite{Helfgott2013}; Chen's theorem \cite{Chen1973} gives $p+P_2$
+representations, bounding a nonneg combination, not $G-S$; the
+exceptional set satisfies $E(X)<X^{0.72}$ \cite{Pintz2018}.  All three
+are consistent with $\cL/W$ being positive at some $N$.
+
+\section{The logic of minimal sufficient targets}\label{sec:logic}
+
+\subsection{Side-input packages}
+Implications between analytic targets are rarely absolute; they are
+relative to what else is granted.  We make the grant explicit.
+
+\begin{definition}[Side-input package]
+A \emph{side-input package} $\Sigma$ is a fixed finite list of
+statements granted for free in an implication (exact identities,
+assembly formulae, main-term identifications, unsmoothing estimates).
+We write $A\Rightarrow_\Sigma B$ if $A\wedge\Sigma\Rightarrow B$, and
+$A\equiv_\Sigma B$ if both directions hold.  A target $A$ is
+\emph{$\MIN$-implying relative to $\Sigma$} if
+$A\Rightarrow_\Sigma\MIN$, and \emph{strictly weaker than $\MIN$
+relative to $\Sigma$} if $\MIN\Rightarrow_\Sigma A$ but not conversely.
+\end{definition}
+
+\begin{proposition}[Scoped minimality]\label{prop:scoped}
+Fix a side-input package $\Sigma$.  There is no target $A$ that is both
+$\MIN$-implying relative to $\Sigma$ and strictly weaker than $\MIN$
+relative to $\Sigma$.  Every $\MIN$-implying target relative to
+$\Sigma$ is either equivalent to $\MIN$ relative to $\Sigma$ or
+strictly stronger (incomparable targets imply nothing).
+\end{proposition}
+\begin{proof}
+If $A\Rightarrow_\Sigma\MIN$ and $\MIN\Rightarrow_\Sigma A$ then
+$A\equiv_\Sigma\MIN$.  Strict weakness is defined by the failure of
+the first implication.  The content is in the definitions; the work is
+in fixing $\Sigma$ honestly and checking which case each candidate
+falls into.
+\end{proof}
+
+\begin{remark}[Why the scoping is not pedantry]
+Unscoped, ``$\MIN$ is the weakest sufficient target'' is false: $\QG$
+is strictly weaker than $\MIN$ and sufficient for $\GB$.  Likewise
+``no weaker target exists'' fails if $\Sigma$ is allowed to grow
+silently --- granting the Hardy--Littlewood asymptotic as a side input
+makes the empty target sufficient.  Proposition~\ref{prop:scoped} is
+therefore always quoted as: \emph{the equivalence class of $\MIN$ is
+the minimal sufficient class among $\MIN$-implying targets, relative to
+a fixed side-input package $\Sigma$}.  Changing $\Sigma$ changes the
+class; smuggling $\MIN$-strength content into $\Sigma$ is circularity,
+and the audit consists of refusing to do so.
+\end{remark}
+
+The practical consequence is a trichotomy for every proposed route to
+$\MIN$ at fixed $\Sigma$: it is (i) equivalent to $\MIN$ (an honest
+reformulation; progress only if independently estimable), (ii) strictly
+stronger (a sufficient condition whose extra strength must be paid
+for), or (iii) insufficient/incomparable (killed, typically by the twist
+model).  There is no fourth category of ``strictly weaker but still
+sufficient''.  What \emph{can} be weaker is the proof difficulty of a
+piece of a stronger conjunction --- a distinction that decides the fate
+of NEG-MOLL in \S\ref{sec:negmoll}.
+
+\subsection{Reindexing no-go}
+\begin{proposition}[Exact decompositions do not weaken]\label{prop:reindex}
+Let $\cL=M'+E'$ be any exact decomposition with $M'/W\to-\mu<0$ known.
+Then the one-sided bound $E'\le(1-\delta)\mu W$ uniformly in even $N$,
+for some fixed $\delta>0$, is equivalent to $\MIN$ up to constants.
+In particular every exact dualisation $\cL=D$ (M\"obius-square swap,
+sieve-inclusion swap, discrete Fourier dual, Vaughan/Heath--Brown
+identity) transfers the problem without reducing its strength: a
+sufficient bound on the dual is $\MIN$-equivalent, and rearrangement
+creates no cancellation.
+\end{proposition}
+\begin{proof}
+$\cL=M'+E'\le-\mu W+(1-\delta)\mu W+o(W)=-\delta\mu W+o(W)$ gives
+$\MIN$; conversely $\MIN$ with constant $c$ gives
+$E'=\cL-M'\le(-c+\mu+o(1))W$.  For $\mu=\kappa_0$ this is the
+equivalence of $\MIN$ with $E\le(1-\delta)\kappa_0W$ where
+$E=\cL+\kappa_0W$ [\textsc{proved} algebra].  Note $E=o(W)$ (the limit
+formula) and $|E|\le(1-\delta)\kappa_0W$ are both strictly stronger
+than needed, in opposite directions.
+\end{proof}
+
+Weights, smoothing profiles, and multi-scale roughness are instances:
+discounting $S$ by a profile $\phi$ on the small-factor exponent
+$u\in[1/3,1/2]$ moves along the $\MIN\to\QG$ Pareto frontier and never
+outside it; the converted-to-$\MIN$ bound is invariant in $\phi$
+[\textsc{proved} accounting in the model class].  A nonconstant weight
+yields at most $\QG$-strength information.  This is the first
+appearance of a theme: many knobs reparametrise the frontier; none
+crosses it.
+
+\section{The parity twist and LP duality}\label{sec:twist}
+
+\subsection{The twist countermodel}
+Type-I sieve data --- densities, remainders for moduli $d\le N^\theta$,
+nonnegativity, split identities; including Bombieri--Vinogradov level
+$\theta=1/2$ \cite{Bombieri1974} and even Elliott--Halberstam level
+$\theta\to1$ --- cannot see the parity of $\Omega(N-p)$.  The linear
+sieve lower bound for $R$ at level $\theta$ is
+$A(\theta)=2C_2\ln(3\theta-1)/\theta$ for $\theta>2/3$, else $0$,
+maximised at $\theta=1$ by $A(1)=2C_2\ln2=0.9151786\ldots$
+[\textsc{proved} sieve formula].  The extremal abstract point is the
+\emph{twist}:
+\begin{model}[Parity twist]\label{model:twist}
+$G'=0$, $S'=0.9152\,W$, $R'=0.9152\,W$, $\cL'/W=+0.9152$,
+$f'=\cL'/W\equiv+0.9152$ against heuristic centre
+$f_0=-\kappa_0$, a gap of $1.1178=C_2(1+\ln2)$ in $W$-units.  The twist
+satisfies every Type-I constraint at every level $\theta\le1$, every
+absolute-value/family-averaged bound quoted in
+\S\ref{sec:literature}, and --- crucially for \S\ref{sec:negmoll} ---
+the literal short-mollifier and tail clauses of NEG-MOLL.  It violates
+$\MIN$, $\QG$, MISS-SPEC, and $\mu_4^+$.
+\end{model}
+The gap to close is therefore not the $0.20257$ margin but the full
+distance from the twist value $+0.9152$ (provable bound $+2.6406$) to
+below $0$.  Weakening $c$ in $\MIN$ does not cross the parity wall:
+the twist sits on the wrong side of $-c$ for every $c>0$.  The
+Friedlander--Iwaniec breakthrough \cite{FriedlanderIwaniec1998} shows
+parity can be broken for thin polynomial sequences via a Type-II axiom
+(B); for the sequence $a_m=\mathbf 1_{N-m\ \mathrm{prime}}$ that axiom
+is open and stronger than $\MIN$, so assuming it unlabelled is
+circular, and labelling it is an honest conditional price.
+
+\subsection{LP duality: all Type-I totals together gain nothing}
+One might hope that combining roughness data at \emph{all} scales
+$\alpha$ (counts $R_\alpha$ of complements with no prime factor
+$\le N^\alpha$) with switching caps $s(u)\le b(u)$ on the semiprime
+density beats any single scale.  It does not.
+
+\begin{theorem}[LP optimum is the trivial bound; \textsc{model}]\label{thm:lp}
+In $W$-units, let $g\ge0$ represent $G$, $s(u)\ge0$ on $[1/3,1/2]$ the
+$S$-density capped by switching $s\le b$, and $e(t)\ge0$ on $(0,1/3)$
+all other rough-complement density.  Impose, for all
+$\alpha\in[\alpha_0,1/3]$ (any fixed $\alpha_0>0$),
+$L_\alpha\le g+\int_{1/3}^{1/2}s+\int_\alpha^{1/3}e\le U_\alpha$, and
+$g+\int_\alpha^{1/2}s\le U_\alpha=2.6406$ for $\alpha\in[1/3,1/2]$,
+where $L_\alpha,U_\alpha$ are the Type-I lower/upper totals.  Then
+\[
+\max\Bigl(\int s-g\Bigr)=2.6406,
+\]
+the trivial bound.  The dual optimum is the single constraint
+$\alpha=1/3$ with weight $y=\delta_{\alpha=1/3}$; a primal optimum is
+$g=0$, $s=(2.6406/3.1507)b$ (i.e.\ $s$ at $84\%$ of switching cap),
+with cumulative extra density $\max(0,L_\alpha-2.6406)$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The $\alpha=1/3$ upper constraint gives
+$\int s-g\le2.6406-2g\le2.6406$; the dual certificate
+$y=\delta_{\alpha=1/3}$ has dual objective $2.6406$ and satisfies the
+dual constraints $1\ge-1$ ($g$), $1\ge1$ ($s(u)$), $0\ge0$ ($e(t)$).
+Feasibility of the displayed primal point uses
+$L_\alpha=2C_2e^{-\gamma}sf(s)$, $s=1/(2\alpha)$, nonincreasing in
+$\alpha$, and $U_\alpha\ge2.6406$ throughout.  Full accounting is in
+the project notes; the statement is \textsc{proved} within the model
+class given the sieve inputs $f,F$.
+\end{proof}
+
+In LP form the parity twist is a feasible point with $g=0$.  Multi-scale
+roughness data cannot improve the trivial bound on $\cL$ by any amount;
+any improvement must add a constraint outside this LP --- a band lower
+bound, a correlation, a phase --- i.e.\ parity-breaking input.  Even
+granting the exact heuristic shape of $s(u)$ does not help: rescaling
+$s$ keeps $g=0$ feasible.
+
+\section{The spectral target: MISS-SPEC}\label{sec:missspec}
+
+A Heath--Brown identity, $\delta$-method, Voronoi summation, and
+Kuznetsov formula applied to the $\Lambda$-weighted analogue of $\cL$
+produce, schematically, a main term $-\kappa_0\cU(N)$ with
+$\cU(N)=2W(N)\log N$ the main-term scale in $\Lambda$-normalisation,
+plus a spectral error $E_{\mathrm{spec}}(N)$: a signed sum over Maass
+forms, holomorphic forms, and Eisenstein series, with Heath--Brown
+signs $(-1)^{r-1}\binom{k}{r}$, truncated-$\mu$ mollifier factors
+$\cM_f$, and prefactor $N^{1/2}$.  The assembly is schematic
+[\textsc{heuristic}]; we therefore isolate exactly what must be granted.
+
+\begin{definition}[Side inputs S0]
+S0 consists of: (i) an exact assembly identity
+$\cL_{\Lambda}=\mathrm{main}+E_{\mathrm{spec}}$ with all pieces
+accounted; (ii) two-sided main identification
+$\mathrm{main}=-\kappa_0\cU+o(\cU)$; (iii) unsmoothing at cost
+$o(W)$ passing between $\Lambda$-weighted and unweighted counts.
+\end{definition}
+
+\begin{definition}[MISS-SPEC, margin form]
+There exists $c\in(0,\kappa_0)$ with
+$\limsup_{N\ \mathrm{even}}E_{\mathrm{spec}}(N)/\cU(N)\le\kappa_0-c$,
+all Heath--Brown pieces with their signs, all spectrum,
+$\mu$-truncations retained [\textsc{open}].
+\end{definition}
+
+\begin{proposition}\label{prop:missspec}
+MISS-SPEC (margin form) $\equiv_{\mathrm{S0}}$ $\MIN$ with the same
+margin.  The $o$-form $E_{\mathrm{spec}}=o(\cU)$ is strictly stronger
+[\textsc{model}: $f\equiv-c$ satisfies $\MIN$, violates the $o$-form].
+Without S0, MISS-SPEC is a statement about a schematic sum, formally
+incomparable with $\MIN$.
+\end{proposition}
+This is Proposition~\ref{prop:reindex} applied to the spectral
+decomposition: the one-sided constant-factor error bound is
+$\MIN$-equivalent, not a weakening.  Its value is that it is
+non-circular in principle --- the phases are intact in the identity ---
+but every known bound on $E_{\mathrm{spec}}$ is absolute-value or
+$L^2$ over the family (spectral large sieve
+\cite{DeshouillersIwaniec1982}, Motohashi-type moments
+\cite{Motohashi1997}), overshooting by a logarithm or power and losing
+the sign at a single $N$.  Positivity tricks fail because the
+truncated-$\mu$ factor $\cM_f$ is a short Dirichlet polynomial, not a
+Hecke eigenvalue: it destroys the sign-definiteness that
+$L(1/2,\psi_f)^2\ge0$ provides in Motohashi's identity, and there is no
+Motohashi identity for $\lambda$ itself ($\zeta(2s)/\zeta(s)$ is not
+$\mathrm{GL}(2)$).  Quantitatively, the provable bound is
+$E/W\le2.8432$ against needed $\le0.2026-c$: a factor-$14.04$ one-sided
+improvement, sign unseen (factor $7.52$ under Elliott--Halberstam).
+Usual shift-aspect subconvexity, even Lindel\"of, gives neither
+MISS-SPEC nor $\MIN$: the bounds are absolute (twist-true) and the
+saving $\le N^{-1/4}$ falls short of the $N^{-1/2}$ needed at the worst
+piece [\textsc{proved} arithmetic].
+
+\section{NEG-MOLL: a retired target and its repair}\label{sec:negmoll}
+
+Directive~15 proposed a ``negative-moment mollifier'' target: bound a
+short-mollifier spectral piece $s_r$ by $T_r^{2-\delta}$ (family size
+$\asymp T_r^2$, mollifier length $T_r^{1/2}$, i.e.\ family$^{1/4}$ ---
+the BHKM ratio, see \S\ref{sec:literature}), together with a tail bound
+$\Delta(N)=o(N/\log N)$.  Directive~17 audited its strength.  The
+verdict is negative in a strong sense, and we record it as a cautionary
+example of statement/proof-difficulty confusion.
+
+\begin{theorem}[Literal NEG-MOLL is insufficient and incomparable;
+\textsc{proved}, \textsc{model}]\label{thm:neglit}
+Let SHORT-lit be $s_r(N)\le CT_r^{2-\delta}$ for some $\delta>0$,
+uniformly in even $N$ and $r\le k$ ($T_r=N^{r/(2k)}$), and TAIL-abs be
+$\Delta(N)=o(N/\log N)$.  Then NEG-MOLL-lit $:=$ SHORT-lit $\wedge$
+TAIL-abs neither implies nor is implied by $\MIN$, MISS-SPEC, or
+$\mu_4^+$ (\S\ref{sec:mu4}).  In particular the claim that literal
+NEG-MOLL ``passes the twist gate in principle'' is incorrect.
+\end{theorem}
+\begin{proof}[Proof sketch]
+\emph{Scale audit.}  With prefactor $N^{1/2}$ and worst piece
+$T_k=N^{1/2}$, SHORT-lit assembles to an allowance of
+$N^{3/2-\delta/2}$ against the needed $\lesssim\cU\asymp N/\log N$:
+overshoot $N^{1/2-\delta/2}\log N$ for every $\delta<1$, $\log N$ at
+$\delta=1$ (the random-sign heuristic $s_r\approx T_r$), sufficient
+only for $\delta>1$, which uniformly per piece is heuristically false.
+\emph{Twist satisfaction.}  The twist decomposition
+$f'\equiv+0.9152$, $\Delta\equiv0$, short piece
+$U=1.1178\,\cU$ with $s_k\asymp T_k/\log N$ satisfies SHORT-lit
+($\delta=1/2$, even in absolute value) and TAIL-abs, while $\MIN$,
+MISS-SPEC, and $\mu_4^+$ fail.  \emph{Non-implication by $\MIN$.}
+Cancellation models ($U=-\Delta$ large) satisfy $\MIN$ and violate
+SHORT-lit.  Omissions in the literal statement --- holomorphic and
+Eisenstein spectrum, sieve factors, log-derivative factors, the
+$\mu_{\le z_0}^{*r}\to\mu$ coefficient change, joint signs --- can each
+carry twist-scale error.
+\end{proof}
+
+The literal form is therefore \textbf{retired, not renamed}: it is not
+a strictly weaker sufficient target (Proposition~\ref{prop:scoped} says
+none exists at fixed $\Sigma$) and not equivalent either.  Its repair
+makes the needed joint margin explicit.  Write
+$E_{\mathrm{spec}}=U+\Delta$ (short plus tail, all omissions charged to
+$\Delta$).
+
+\begin{definition}[NEG-MOLL$^*$]
+SHORT$^*$: $\limsup U/\cU\le\alpha$; TAIL$^+$:
+$\limsup\Delta/\cU\le\beta$ (one-sided; absolute forms are strictly
+stronger than needed); with $\alpha+\beta\le\kappa_0-c$ for some
+$c>0$.  NEG-MOLL$^*:=$ SHORT$^*\wedge$ TAIL$^+$ [\textsc{open}].
+\end{definition}
+
+\begin{theorem}[Repaired form is strictly stronger;
+\textsc{proved} abstractly, kernel-checked]\label{thm:negstar}
+NEG-MOLL$^*$ $\Rightarrow_{\mathrm{S0}}$ MISS-SPEC, hence $\MIN$ with
+any $c<\kappa_0$ margin split as above, by limsup subadditivity.  The
+converse fails: $U=10\cU$, $\Delta\approx-10\cU$ satisfies
+$\MIN$/MISS-SPEC and violates SHORT$^*$; the mirror violates TAIL$^+$.
+Bounding pieces separately forbids cancellation that MISS-SPEC
+permits.  Short alone and tail alone (literal or repaired) are each
+incomparable with $\MIN$, MISS-SPEC, and $\mu_4^+$.  No re-splitting of
+allowances repairs this ($U=N$, $\Delta=-N$ defeats every fixed split).
+\end{theorem}
+
+Two morals.  First, NEG-MOLL$^*$ passes the twist test as a
+\emph{statement} ($U+\Delta=1.1178\cU$ on every twist decomposition
+forces a clause to fail) but has no known proof, and its tail clause
+already carries equivalent-strength joint Heath--Brown difficulty:
+given TAIL$^+$, SHORT$^*$ collapses to MISS-SPEC by the algebra
+$E_{\mathrm{spec}}=U+\Delta$.  Proving the short piece alone leaves
+$\MIN$ untouched.  Second, the $L^2$ large-sieve version of the short
+sum, $\sum_f|\sum_d a_d\lambda_f(d)|^2\ll(T^2+T^{1/2})\|a\|^2$
+\cite{DeshouillersIwaniec1982}, is proved literature and twist-blind
+(sign-flip invariant); the signed joint version is SHORT$^*$, a signed
+linear moment at fixed $N$ uniform in even $N$, for which
+\S\ref{sec:literature} finds no usable literature bound.  The Hecke
+identity $\lambda_f(N)\lambda_f(d)=\sum_{e\mid(N,d)}\lambda_f(Nd/e^2)$
+gives the sum a BHKM-ratio shape [\textsc{proved} identity] but no
+signed bound.  Stop; do not rebrand.
+
+\section{The fourth moment $\mu_4^+$ and hypothesis H4}\label{sec:mu4}
+
+Let $f(N)=\cL(N)/W(N)$, $f_0=-\kappa_0$.  For dyadic intervals $I$ of
+even $N$ with $M=|I|\sim x/2$, define the one-sided fourth moment
+\[
+\mu_4^+:\qquad \frac1M\sum_{N\in I}\bigl((f(N)-f_0)_+\bigr)^4=o(1/M)
+\quad\text{for every dyadic }I
+\]
+[\textsc{open}].  The one-sided form is essential: the two-sided moment
+about $f_0$ is heuristically false by the drift $-0.709/\log x$.
+
+\begin{proposition}[\textsc{proved} implication; finite Markov]
+$\mu_4^+=o(1/M)$ implies $\MIN$ with every $c<\kappa_0$, with no mean
+input; the threshold is sharp.  It is strictly stronger than $\MIN$:
+it asserts no exceptions \emph{and} a margin rate
+$\sup(f-f_0)_+=o(1)$ (indeed at $o(x^{-1/4})$ scale).  On the twist,
+$\mu_4^+$ has value $(1.1178)^4\approx1.56$: the gate is passed.
+Prescribed windows are essential --- with free windows the statement
+collapses to a restatement of $\MIN$ (singleton windows), a collapse
+flagged in the Lean formalisation.
+\end{proposition}
+
+\begin{theorem}[Incomparability; \textsc{proved}, \textsc{model}]
+$\mu_4^+$ and NEG-MOLL$^*$ are incomparable, both strictly stronger
+than $\MIN$.  Indeed $f\equiv-c$, $\Delta=0$ satisfies NEG-MOLL$^*$
+with $\mu_4^+=(\kappa_0-c)^4$; while $f\equiv f_0$ with
+$U=-\Delta=10\cU$ satisfies $\mu_4^+$ and violates NEG-MOLL$^*$.
+$\mu_4^+$ forbids exceptions; NEG-MOLL$^*$ forbids short/tail
+cancellation; neither forbids what the other forbids.
+\end{theorem}
+
+The honest conditional price for $\mu_4^+$ is a signed correlation
+hypothesis.
+
+\begin{hypothesis}[H4; \textsc{open}]\label{hyp:h4}
+Signed four-point Hardy--Littlewood--Chowla correlation on dyadic
+intervals, signs intact: distinct-shift correlations equal their
+singular-series main terms with relative error $o(1/x)$; $2{+}1{+}1$
+terms with relative error $o(1/\log^2x)$; shifts $\asymp x$;
+prime/rough weights; and mean $\bar f_I\to f_0$.
+\end{hypothesis}
+
+\begin{theorem}[\textsc{conditional} on H4; implication \textsc{proved}]
+H4 implies $\sum_I(f-\bar f_I)^4=o(1)$, hence $\MIN$ with every
+$c<\kappa_0$ (with $c<m_0$ if the mean is only $\le-m_0$).  H4 is
+equivalent to the centred fourth moment $\mu_4$, is $\asymp x$ stronger
+in relative error than Chowla-type conjectures at standard strength,
+and is twist-false only through its specified main terms and mean
+clause (centred fluctuation alone vanishes on the twist --- flagged).
+Absolute values destroy the mechanism, at a quantified cost (factors
+$\approx928$ at fourth order, $\approx30$ at third).
+\end{theorem}
+H4 is not a named conjecture; assuming it unlabelled would be circular,
+labelling it states the exact price: relative $o(1/x)$ signed quadruple
+prime--Liouville correlation at shifts $\asymp x$.  Averaged Chowla
+results \cite{MatomakiRadziwillTao2016} control averaged shifts and are
+incomparable here (reflection $m=N-p$, growing $N$, every $N$, nonzero
+main term: four mismatches).  For comparison, the second moment is
+provably incapable: even at heuristic truth, $\mu_2$ leaves
+$\sim30\log^2x$ allowed exceptions by union bound.
+
+\section{The literature landscape}\label{sec:literature}
+
+We summarise a bounded sweep (Directive~17, fragment~B) for a bound
+matching what NEG-MOLL would need: fixed shift uniform in even $N$;
+signed one-sided $\mu$-signs; $\mathrm{GL}(2)$ family with twist $N$ up
+to family$^1$; mollifier ratio $1/4$ short against ratio $1$ arising;
+power saving plus tail $o(N/\log N)$.  Name checks matter: it is
+Bettin--Chandee (Sandro Bettin, Vorrapan Chandee), and BHKM is
+Blomer--Humphries--Khan--\emph{Milinovich} \cite{BHKM2020}, not
+Bui--Hall--Keating--Milinovich.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.6cm}p{5.2cm}p{3.9cm}@{}}
+\toprule
+Source & What is proved & Why it does not apply\\
+\midrule
+Chen \cite{Chen1973} & $1{+}2$ representations & nonneg combination, no $G-S$ sign\\
+Helfgott \cite{Helfgott2013} & ternary Goldbach & three primes; binary untouched\\
+Bombieri--Vinogradov \cite{Bombieri1974} & level $\theta=1/2$ distribution & Type-I; twist-true\\
+Friedlander--Iwaniec \cite{FriedlanderIwaniec1998} & parity broken, thin sequences & axiom (B) open/stronger here\\
+Pintz \cite{Pintz2018} & $E(X)<X^{0.72}$ & exceptional set, not every $N$\\
+Motohashi \cite{Motohashi1997}; BHKM \cite{BHKM2020} & fourth-moment identity; mollified bound, ratio $1/4$, $|L|^4|\mathrm{poly}|^2\ll(Mq)^{1+\eps}$, $M\le q^{1/4}$ & absolute, squarefree, $\mathrm{GL}(1)$; ratio benchmark only\\
+Blomer--Khan \cite{BlomerKhan2019} & signed $\lambda_f(\ell)$ vs $L(1/2,f)^4\ge0$ & twist $\ell\le q^{1/2}$ vs $N$ up to family$^1$; no mollifier/negative moment\\
+Harper \cite{Harper2013} & sharp positive moments $k\ge0$ under RH & absolute, $t$-family; no signed/fixed-shift\\
+Radziwi\l\l--Soundararajan \cite{RadziwillSoundararajan2013}; Heap--RS & lower bounds; upper-bound principle $0\le k\le2$; mollifier floor $I(M_\theta)\ge c/\theta$ & absolute, diagonal, twist-blind\\
+Bettin--Chandee--Radziwi\l\l \cite{BCR2017} & mean square $|\zeta|^2|A|^2$, length $T^{1/2+1/66}$ & signs squared away\\
+Bui--Florea \cite{BuiFlorea2024} & negative moments $|\zeta|^{-2k}$, RH, shifted $\alpha\gg1/\log T$ & shifted/conditional; true on twist\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Verdict [\textsc{proved} as a sweep; general absence \textsc{open}]:
+every proved theorem is absolute/family-averaged, signed-twist against
+a nonnegative fourth power at small twist, or a conditional/lower-bound/
+shifted negative moment.  None is uniform at fixed even shift with
+$\mu$-signs retained one-sidedly.  This is a statement about the
+literature searched, not an impossibility theorem.
+
+\section{Two proposals, with twist tests and no claims}\label{sec:proposals}
+
+We state two research programmes as proposals.  Neither is claimed to
+work; each is formulated so that its first milestone can fail cleanly.
+
+\subsection{Positive-density and restricted-$N$ $\mu_4$}
+$\mu_4^+$ on all dyadic intervals is strictly stronger than $\MIN$
+(\S\ref{sec:mu4}).  A restricted version asks less and might be
+attackable by correlation methods that need averaging room the full
+statement denies.
+
+\begin{definition}[Restricted $\mu_4^+$; proposal]
+For a set $\mathcal A$ of even integers of positive lower density in
+dyadic intervals (e.g.\ $N$ in fixed residue classes modulo a primorial,
+or with $\prod_{\ell\mid N}(\ell-1)/(\ell-2)$ in a bounded window, so
+$W(N)$ is controlled), let $\mu_4^+(\mathcal A)$ be
+$M_{\mathcal A}^{-1}\sum_{N\in I\cap\mathcal A}((f-f_0)_+)^4
+=o(1/M_{\mathcal A})$.
+\end{definition}
+$\mu_4^+(\mathcal A)$ would imply $\MIN$ restricted to $\mathcal A$
+[\textsc{proved} implication, same Markov argument] --- a genuine
+partial result, not $\MIN$.  The programme: (1) identify $\mathcal A$
+where the four-point correlation of H4 becomes a correlation over a
+thin but structured shift set amenable to averaged Chowla technology
+\cite{MatomakiRadziwillTao2016}; (2) prove the centred fourth moment on
+$\mathcal A$ with any power saving, then optimise toward $o(1)$ total;
+(3) widen $\mathcal A$ (density $\to1$, then all $N$) only as the
+correlation input allows.  \emph{Twist test:} the twist restricted to
+$\mathcal A$ still has $f'\equiv+0.9152$, so
+$\mu_4^+(\mathcal A)$ is twist-false for every positive-density
+$\mathcal A$; any proof attempt whose inputs are twist-true is dead on
+arrival and should be abandoned at step~(1).  \emph{Falsifiable
+milestone:} a power-saving centred $\mu_4$ on some explicit
+$\mathcal A$, or a proof that the required correlation on $\mathcal A$
+is equivalent to H4 itself (in which case restriction bought nothing).
+
+\subsection{Direct $\QG$ via sign-definite anti-concentration}
+Since $\QG$ is strictly weaker than $\MIN$, it is a legitimate separate
+target --- and the scoping of \S\ref{sec:logic} is precisely what
+licenses attacking it without pretending it implies $\MIN$.  The
+proposal is to seek a sign-definite kernel: nonnegative weights
+$w_N(m)\ge0$ on complements, or an auxiliary family average, such that
+(a) the weighted count is dominated by $G$ (prime complements only, or
+$G$ plus a controllable error), (b) a first-moment lower bound and
+second-moment upper bound give anti-concentration via Paley--Zygmund,
+hence $G\ge cW$ on a positive proportion of the auxiliary family, and
+(c) a transfer/unsmoothing step promotes positive proportion to every
+$N$ --- or honestly reports that it cannot, yielding an almost-all
+$\QG$ as the deliverable.  \emph{Twist test:} on the twist $G'=0$, so
+any kernel satisfying (a) with twist-true inputs and concluding
+$G\ge cW$ is impossible; the kernel or its moment inputs must be
+twist-false, i.e.\ must see parity.  Sign-definiteness alone does not
+see parity --- that is the whole difficulty, and the proposal is to
+search the space of kernels for one whose \emph{moment inputs} are
+parity-sensitive (e.g.\ through $\lambda$-weighted auxiliary averages)
+while the kernel itself stays nonnegative.  \emph{Falsifiable
+milestone:} exhibit such a kernel with proved first/second moments at
+any constants, or prove an LP-duality obstruction (extending
+Theorem~\ref{thm:lp}) showing every sign-definite kernel's moment
+inputs are twist-true.  Either outcome is progress; neither is claimed.
+
+\section{The Lean artifact}
+
+The implication lattice is formalised in Lean~4.36 (core Lean, no
+Mathlib) in the DYAS repository
+\url{https://github.com/williamtheconqueror48-art/dyas}.  Counts at the
+time of writing: \textbf{778 research theorems, 343 definitions, 26
+modules}, plus \textbf{45 theorems} in the formalisation leg.  Two
+modules carry this paper's logic: \texttt{FrontDoor.lean} (45 theorems),
+a canonical interface in which a single open \texttt{Estimate}
+hypothesis implies $\MIN$ and hence $\QG$ and Goldbach for large $N$,
+with the estimate as an explicit hypothesis, never an axiom; and
+\texttt{Directive17.lean} (41 theorems), formalising MISS-SPEC
+$\iff$ $\MIN$ at fixed margin modulo the main term, NEG-MOLL$^*$
+$\Rightarrow$ $\MIN$ at fixed allowance split, strictness via
+cancellation countermodels, short/tail-alone non-implications, the
+no-re-split countermodel, prescribed-window $\mu_4^+$ $\Rightarrow$
+$\MIN$ by finite Markov, $\MIN\nRightarrow$ prescribed-window
+$\mu_4^+$, and the singleton-window collapse.  Headline theorems depend
+only on the standard three axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}); there is no
+\texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/extra axiom.
+Analytic estimates appear only as explicit hypotheses: the kernel
+checks the logic, not the analysis, and no theorem in the artifact
+asserts $\MIN$, $\QG$, MISS-SPEC, NEG-MOLL$^*$, $\mu_4^+$, H4, or
+Goldbach.  Finite computation in the project (Goldbach verified to
+$10^9$ in its computation, with independent cross-checks) is
+verification to a bound, explicitly not proof.
+
+\section{Conclusion: the open list}
+
+The negative logic is now, we believe, complete at the level of target
+selection.  $\MIN$'s equivalence class is the minimal sufficient class
+among $\MIN$-implying targets at fixed side inputs
+(Proposition~\ref{prop:scoped}); $\QG$ is weaker and separate;
+MISS-SPEC is $\MIN$ in spectral clothing modulo S0; literal NEG-MOLL is
+retired (insufficient, incomparable, twist-satisfied); NEG-MOLL$^*$ and
+$\mu_4^+$ are strictly stronger than $\MIN$ and incomparable with each
+other; H4 prices $\mu_4^+$ exactly; Type-I data at all scales gains
+nothing (Theorem~\ref{thm:lp}); exact reindexings gain nothing
+(Proposition~\ref{prop:reindex}); the averaged main term is conditional
+and fixed-$N$ silent.  What remains open is everything analytic:
+$\MIN$, $\QG$, MISS-SPEC, NEG-MOLL$^*$, $\mu_4^+$, H4, separation, and
+Goldbach itself.  A future proof must contain an input false on the
+twist $G'=0$, $S'=0.9152W$; the contribution of this survey is to make
+that requirement, and the exact strength of every candidate way of
+meeting it, checkable.
+
+\appendix
+\section{Status table}
+{\small
+\begin{longtable}{@{}p{3.4cm}p{2.8cm}p{5.2cm}@{}}
+\toprule
+Statement & Status & Relation to $\MIN$\\
+\midrule
+\endhead
+$R=G+S$, $2G=R-\cL$ & \textsc{proved} & identity\\
+$\cL/W\to-\kappa_0$ & \textsc{heuristic} pointwise & implies $\MIN$\\
+$\MIN$ & \textsc{open} & ---\\
+$\QG$ & \textsc{open} & strictly weaker; implied by $\MIN$\\
+AVG-MAIN & \textsc{conditional} (US2$''$+LAYER) & no fixed-$N$ consequence\\
+MISS-SPEC (margin) & \textsc{open} & $\equiv_{\mathrm{S0}}$ $\MIN$\\
+MISS-SPEC ($o$-form) & \textsc{open} & strictly stronger\\
+NEG-MOLL-lit & retired & incomparable; twist-satisfied\\
+NEG-MOLL$^*$ & \textsc{open} & strictly stronger ($\Rightarrow_{\mathrm{S0}}$)\\
+SHORT/TAIL alone & \textsc{open} & incomparable\\
+$\mu_4^+=o(1/M)$ & \textsc{open} & strictly stronger; incomparable with NEG-MOLL$^*$\\
+H4 & \textsc{open} & $\Rightarrow$ $\MIN$ any $c<\kappa_0$ [\textsc{conditional}]\\
+Subconvexity/Lindel\"of & \textsc{proved} insufficient & twist-true, saving short\\
+LP optimum $2.6406W$ & \textsc{proved} [\textsc{model}] & Type-I ceiling\\
+Restricted $\mu_4^+(\mathcal A)$ & proposal & would give $\MIN$ on $\mathcal A$ only\\
+Sign-definite $\QG$ kernel & proposal & would give $\QG$, not $\MIN$\\
+Goldbach & \textsc{open} & implied by $\QG$ (large $N$)\\
+\bottomrule
+\end{longtable}}
+
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

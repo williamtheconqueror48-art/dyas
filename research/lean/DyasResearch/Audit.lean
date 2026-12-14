@@ -1,6 +1,7 @@
 import DyasResearch.Index
 import DyasResearch.FrontDoor
 import DyasResearch.Directive15
+import DyasResearch.Directive17
 
 /-
   Audit.lean — axiom audit for headline theorems of every module.
@@ -290,3 +291,46 @@ import DyasResearch.Directive15
 #print axioms DyasDirective15.twist_test
 #print axioms DyasDirective15.constants_audit
 #print axioms DyasDirective15.saving_gaps
+
+-- Directive 17: strength-separation axiom audit (all 41 theorems)
+#print axioms DyasDirective17.min_iff_exists_margin
+#print axioms DyasDirective17.missSpec_eq_directive15
+#print axioms DyasDirective17.negMoll_iff_and
+#print axioms DyasDirective17.negMoll_short
+#print axioms DyasDirective17.negMoll_tail
+#print axioms DyasDirective17.minAtMargin_of_missSpec
+#print axioms DyasDirective17.missSpec_of_minAtMargin
+#print axioms DyasDirective17.missSpec_iff_minAtMargin
+#print axioms DyasDirective17.missSpecExists_iff_min
+#print axioms DyasDirective17.combined_of_negMoll
+#print axioms DyasDirective17.errorEstimate_mono
+#print axioms DyasDirective17.minAtMargin_of_negMoll
+#print axioms DyasDirective17.min_of_negMoll
+#print axioms DyasDirective17.combined_of_minAtMargin
+#print axioms DyasDirective17.combined_iff_minAtMargin
+#print axioms DyasDirective17.tail_bound_of_bounds
+#print axioms DyasDirective17.le_neg_mul_of_le
+#print axioms DyasDirective17.neg_mul_le_of_le
+#print axioms DyasDirective17.div_nonneg_of_nonneg
+#print axioms DyasDirective17.tailClause_of_min_of_short_lower
+#print axioms DyasDirective17.min_const_neg
+#print axioms DyasDirective17.not_min_const_pos
+#print axioms DyasDirective17.errorEstimate_const
+#print axioms DyasDirective17.not_errorEstimate_const
+#print axioms DyasDirective17.mainIdentified_const
+#print axioms DyasDirective17.tail_alone_not_implies_min
+#print axioms DyasDirective17.short_alone_not_implies_min
+#print axioms DyasDirective17.min_not_implies_short
+#print axioms DyasDirective17.min_not_implies_tail
+#print axioms DyasDirective17.exists_nat_gt_rat
+#print axioms DyasDirective17.min_no_short_allowance
+#print axioms DyasDirective17.negMoll_strictness_summary
+#print axioms DyasDirective17.min_of_mu4Plus
+#print axioms DyasDirective17.min_not_implies_mu4Plus_prescribed
+#print axioms DyasDirective17.mu4Plus_singleton_of_min
+#print axioms DyasDirective17.mu4Plus_strictness_summary
+#print axioms DyasDirective17.posPart_pow4_le
+#print axioms DyasDirective17.sumPos4_le_sum_pow4
+#print axioms DyasDirective17.mu4plus_le_mu4two
+#print axioms DyasDirective17.mu4plus_strictly_weaker
+#print axioms DyasDirective17.strength_lattice_summary

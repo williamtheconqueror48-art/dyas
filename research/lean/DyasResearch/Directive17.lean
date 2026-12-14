@@ -62,7 +62,7 @@ import DyasResearch.Directive15
     Re-splitting the allowances does not close the gap in
     general: with `short N = N`, `tail N = -N` no fixed
     short allowance works at all, although MIN holds;
-    a split exists only under an extra boundedness input
+    a split exists only under an extra lower-bound input
     on one piece (proved conditionally below).
   * One-sided vs two-sided fourth moment, finite form:
     `mu4plus ≤ mu4` always, with strict inequality
@@ -332,18 +332,43 @@ theorem combined_iff_minAtMargin {L main short tail W : Nat → Rat}
   missSpec_iff_minAtMargin
     (fun N => by rw [hdecomp N]; grind) hmain
 
+theorem tail_bound_of_bounds {x y z kw cw aw : Rat}
+    (h1 : -kw ≤ x) (h2 : x + y + z ≤ -cw) (h3 : aw ≤ y) :
+    z ≤ kw - cw - aw := by grind
+
+theorem le_neg_mul_of_le {x c w : Rat} (h : x ≤ -c * w) :
+    x ≤ -(c * w) := by grind
+
+theorem neg_mul_le_of_le {x k w : Rat} (h : -k * w ≤ x) :
+    -(k * w) ≤ x := by grind
+
+theorem div_nonneg_of_nonneg {x y : Rat} (hy : 0 < y)
+    (hx : 0 ≤ x) : 0 ≤ x / y := by
+  by_cases h : 0 ≤ x / y
+  · exact h
+  · exfalso
+    have hpos : (0 : Rat) < (-(x / y)) * y :=
+      Rat.mul_pos (by grind) hy
+    have heq : (-(x / y)) * y = -x := by grind
+    grind
+
 /-- A split of the combined bound exists under an extra
-boundedness input on one piece: MIN + main-term lower
-bound + ShortMoment at `a` give TailClause at the
-complementary allowance `κ - c - a`.  The extra input is
-essential (§3, unbounded countermodel). -/
-theorem tailClause_of_min_of_short {L main short tail W : Nat → Rat}
+lower-bound input on one piece: MIN + main-term lower
+bound + `a·W ≤ short` eventually give TailClause at the
+complementary allowance `κ - c - a`.  Note the direction:
+an upper bound on `short` (ShortMoment itself) is useless
+here — bounding `tail` above needs `short` bounded below,
+i.e. no cancellation hiding in the short piece.  The extra
+input is essential (§3, unbounded countermodel). -/
+theorem tailClause_of_min_of_short_lower
+    {L main short tail W : Nat → Rat}
     {kappa c a : Rat}
     (hdecomp : ∀ N, L N = main N + short N + tail N)
     (hmainLo : ∃ N0 : Nat, ∀ N : Nat, N0 ≤ N → N % 2 = 0 →
       -kappa * W N ≤ main N)
     (hmin : MinAtMargin L W c)
-    (hshort : ShortMoment short W a) :
+    (hshort : ∃ N0 : Nat, ∀ N : Nat, N0 ≤ N → N % 2 = 0 →
+      a * W N ≤ short N) :
     TailClause tail W (kappa - c - a) := by
   obtain ⟨N1, h1⟩ := hmainLo
   obtain ⟨N2, h2⟩ := hmin
@@ -360,12 +385,12 @@ theorem tailClause_of_min_of_short {L main short tail W : Nat → Rat}
   have hd := hdecomp N
   have heq : (kappa - c - a) * W N
       = kappa * W N - c * W N - a * W N := by grind
-  have key : ∀ x y z kw cw aw : Rat, -kw ≤ x →
-      x + y + z ≤ -cw → y ≤ aw → z ≤ kw - cw - aw := by
-    intro x y z kw cw aw h1 h2 h3; grind
   rw [heq]
-  exact key (main N) (short N) (tail N)
-    (kappa * W N) (c * W N) (a * W N) ha (by grind) hc
+  have hsum0 : main N + short N + tail N ≤ -c * W N := by
+    rw [← hd]; exact hb
+  have hsum : main N + short N + tail N ≤ -(c * W N) :=
+    le_neg_mul_of_le hsum0
+  exact tail_bound_of_bounds (neg_mul_le_of_le ha) hsum hc
 
 /-! ## 3. Countermodels: each clause alone, and MIN vs each
     clause (abstract sequences; `W ≡ 1`, `main ≡ -1`, `κ = 1`
@@ -504,8 +529,8 @@ theorem exists_nat_gt_rat (a : Rat) :
 `L ≡ -1` satisfies MIN, the decomposition and main-term
 identification, and the combined bound, but ShortMoment
 fails at EVERY fixed allowance.  A split exists only with
-extra boundedness input on a piece
-(`tailClause_of_min_of_short`). -/
+extra lower-bound input on a piece
+(`tailClause_of_min_of_short_lower`). -/
 theorem min_no_short_allowance :
     ∃ L main short tail W : Nat → Rat, ∃ kappa c : Rat,
       (∀ N, L N = main N + short N + tail N)
@@ -538,11 +563,11 @@ theorem negMoll_strictness_summary :
         NegMoll short tail W a b → ShortMoment short W a)
       ∧ (∀ short tail W : Nat → Rat, ∀ a b : Rat,
         NegMoll short tail W a b → TailClause tail W b)
-      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a b : Rat,
+      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa _a b : Rat,
           (∀ N, L N = main N + short N + tail N)
             ∧ MainIdentified main W kappa
             ∧ TailClause tail W b ∧ ¬ MIN L W)
-      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a b : Rat,
+      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a _b : Rat,
           (∀ N, L N = main N + short N + tail N)
             ∧ MainIdentified main W kappa
             ∧ ShortMoment short W a ∧ ¬ MIN L W)
@@ -626,14 +651,22 @@ theorem mu4Plus_singleton_of_min {L W : Nat → Rat}
         grind
       grind
   refine ⟨L N / W N, ?_, hdiv, by simp, ?_, by simp, hWN⟩
-  · simp [DyasFourthMoment.sumRat]
+  · simp only [List.length_cons, List.length_nil,
+      DyasFourthMoment.sumRat]
+    push_cast
+    grind
   · have hmu4 : DyasFourthMoment.mu4plus (L N / W N)
         [L N / W N] = 0 := by
-      simp [DyasFourthMoment.mu4plus,
+      simp only [DyasFourthMoment.mu4plus,
         DyasFourthMoment.deviations, DyasFourthMoment.sumPos4,
-        DyasFourthMoment.sumRat, DyasFourthMoment.posPart]
+        DyasFourthMoment.sumRat, DyasFourthMoment.posPart,
+        List.map_cons, List.map_nil, List.length_cons,
+        List.length_nil]
+      grind
     rw [hmu4]
-    simp
+    have hlen1 : (([L N / W N].length : Nat) : Rat) = 1 := by
+      simp
+    rw [hlen1]
     have hpos : (0 : Rat) < (c0 - c0 / 2) ^ 4 := by
       have h1 : (0 : Rat) < c0 - c0 / 2 := by grind
       have h2 : (c0 - c0 / 2) ^ 4
@@ -714,7 +747,7 @@ theorem mu4plus_le_mu4two {mu : Rat} {fs : List Rat}
         - DyasFourthMoment.sumPos4
             (DyasFourthMoment.deviations mu fs))
         / (fs.length : Rat) := by
-    exact Rat.div_nonneg (by grind) (by grind)
+    exact div_nonneg_of_nonneg hM (by grind)
   have heq : DyasFourthMoment.sumRat
         ((DyasFourthMoment.deviations mu fs).map
           (fun e => e ^ 4)) / (fs.length : Rat)
@@ -773,11 +806,11 @@ theorem strength_lattice_summary :
       ∧ ¬ (∀ L W : Nat → Rat, ∀ win : Nat → List Rat,
           MIN L W → Mu4Plus L W win)
       -- neither clause alone implies MIN; MIN implies neither
-      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a b : Rat,
+      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa _a b : Rat,
           (∀ N, L N = main N + short N + tail N)
             ∧ MainIdentified main W kappa
             ∧ TailClause tail W b ∧ ¬ MIN L W)
-      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a b : Rat,
+      ∧ (∃ L main short tail W : Nat → Rat, ∃ kappa a _b : Rat,
           (∀ N, L N = main N + short N + tail N)
             ∧ MainIdentified main W kappa
             ∧ ShortMoment short W a ∧ ¬ MIN L W)
@@ -802,7 +835,7 @@ theorem strength_lattice_summary :
 #print axioms minAtMargin_of_negMoll
 #print axioms min_of_negMoll
 #print axioms combined_iff_minAtMargin
-#print axioms tailClause_of_min_of_short
+#print axioms tailClause_of_min_of_short_lower
 #print axioms tail_alone_not_implies_min
 #print axioms short_alone_not_implies_min
 #print axioms min_not_implies_short

@@ -107,6 +107,8 @@ separate `formalisation/` library (kernel verification to 10000,
 | `research/directive15-spectral-reciprocity.md` (+ A/B/C fragments) | `Directive15` | `DyasDirective15.min_of_missSpec`, `DyasDirective15.missSpec_of_min`, `DyasDirective15.ratio_one_not_quarter`, `DyasDirective15.worst_piece_always_overshoots`, `DyasDirective15.joint_cancellation_is_extra_input`, `DyasDirective15.twist_test` | MISS-SPEC/NEG-MOLL OPEN hypothesis; equivalence to MIN modulo main term + ratio/overshoot/twist finite algebra PROVED; spectral estimates TEXT-ONLY; factor 14.04 unchanged |
 | `research/directive16-mu4-u3-lean.md` (+ A/B/C fragments, U³ data/script) | `FrontDoor + FourthMomentExhausted` | `DyasFrontDoor.Estimate`, `DyasFrontDoor.concrete_estimate_implies_goldbach`, `DyasFrontDoor.five_forms_sufficient`, `DyasFrontDoor.min_false_at_twist` | μ₄⁺=o(1/M) OPEN (implication to MIN PROVED, majorants restate); FI(B) OPEN calibration, literal G~C₂W does not give MIN; U³ parity-blind CLOSED (compute VERIFIED-TO-BOUND); Estimate→MIN→QG→GoldbachEventual chain PROVED conditional |
 
+| `research/directive17-strength-separation.md` (+ A/B/C fragments) | `Directive17` (41 theorems) | `DyasDirective17.missSpec_iff_minAtMargin`, `DyasDirective17.min_of_negMoll`, `DyasDirective17.negMoll_strictness_summary`, `DyasDirective17.min_of_mu4Plus`, `DyasDirective17.strength_lattice_summary` | Literal NEG-MOLL RETIRED: insufficient/incomparable, twist decomposition satisfies it; repaired NEG-MOLL* strictly stronger than MIN; MISS-SPEC ⇔ MIN modulo fixed side-input package S0 — meta-result scoped 'MIN-implying, fixed side-input package', NOT 'no weaker target' (QG is logically weaker); μ₄⁺ conditional strongest asset; Goldbach/MIN/QG/AVG unconditional OPEN |
+
 ## Site claims → Lean (`app/page.js`, `README.md`, calculator, compute)
 
 | Site claim | Lean | Status |
@@ -128,16 +130,18 @@ separate `formalisation/` library (kernel verification to 10000,
 | Averaged ℒ (Pintz) PROVED in literature, wrong quantifier — distinct from AVG-MAIN, which is CONDITIONAL on US2″+LAYER | `DyasSiteClaims.AveragedLiterature`, `averaged_not_pointwise_site`, `DyasDirective13.AvgMain13` | literature statement only; non-implication shape PROVED; AVG-MAIN hypothesis |
 | Provable \|L\| ≤ 2.6406 W sign unknown | `DyasSiteClaims.ProvablePointwiseBound`, `four_C2_approx` | sieve/literature hypothesis; constant arithmetic PROVED |
 | Type-I ceiling 0.9152, EH 0.9152 vs 1.3203 | `DyasSiteClaims.typeI_ceiling_arithmetic` | conditional arithmetic PROVED; sieve content TEXT-ONLY |
-| Spectral MISS-SPEC OPEN | `DyasSiteClaims.MissSpecHypothesis` | hypothesis definition |
+| Spectral MISS-SPEC OPEN | `DyasSiteClaims.MissSpecHypothesis`, `DyasDirective17.missSpec_iff_minAtMargin` | hypothesis; equivalence to MIN modulo fixed side-input package PROVED at implication level |
+| Literal NEG-MOLL RETIRED; NEG-MOLL* strictly stronger than MIN | `DyasDirective17.negMoll_strictness_summary`, `DyasDirective17.strength_lattice_summary` | negative logic PROVED (abstract countermodels); analytic statements OPEN |
+| QG logically weaker than MIN, OPEN | `DyasFrontDoor.min_implies_qg` | implication PROVED; QG itself OPEN — the qualifier on every 'minimal target' claim |
 | Search cap n ≤ 10,000,000; calculator cap 5,000 digits | `DyasSiteClaims.searchCap`, `maxDigits` | constants formalised |
 | Compute L/W sampled at 10^9, drift, HL ratio, min-prime max | — | TEXT-ONLY: sampled/floating computation in compute/reports, no exact finite statement to kernel-check |
 | Timeline / prior-art rows | — | TEXT-ONLY: cited literature history |
 
-## Counts (Directives 15–16, this library)
+## Counts (Directives 15–17, this library)
 
-Research library: 737 theorems, 335 definitions across 25 content modules
+Research library: 778 theorems, 343 definitions across 26 content modules
 (plus Index/Audit), counted by `grep -c '^theorem'` / `grep -c '^def'` per
 module (additionally 2 lemmas, 5 abbreviations, 1 inductive). See
 `README.md` in this directory for the module table. Formalisation leg
 counts are in `../../formalisation/status.json` (45 theorems, bound
-10000). Goldbach, MIN and unconditional AVG-MAIN are NOT proved.
+10000). Goldbach, MIN, QG and unconditional AVG-MAIN are NOT proved.

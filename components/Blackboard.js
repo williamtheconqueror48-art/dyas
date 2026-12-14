@@ -294,10 +294,10 @@ const STEPS = [
     kicker: 'The two live routes',
     title: 'Spectral reciprocity, and the one-sided fourth moment.',
     status: 'OPEN',
-    formulaLabel: 'NEG-MOLL: a signed lambda-weighted negative moment with a short family-to-the-one-quarter mollifier, plus tail replacement costing little-o of N over log N, is open. Mu 4 plus of f nought equals little-o of 1 over M is open. The U cubed statistic is parity-blind and closed.',
+    formulaLabel: 'Literal NEG-MOLL is retired: insufficient, a twist decomposition satisfies it. Repaired NEG-MOLL star is strictly stronger than MIN and open. Mu 4 plus implies MIN, implication proved, statement open. U cubed parity-blind, closed.',
     formula: (
       <>
-        NEG-MOLL: mollifier length <i>T</i><sup>1/2</sup> vs family <i>T</i><sup>2</sup>
+        <span className="f-struck">literal NEG-MOLL</span> retired · NEG-MOLL*: mollifier <i>T</i><sup>1/2</sup> vs family <i>T</i><sup>2</sup>
         {'  '}<span className="f-note-inline">ratio 1/4 needed; Heath–Brown gives ratio 1</span>
         <span className="f-line" />
         <i>μ</i><sub>4</sub><sup>+</sup>(<i>f</i><sub>0</sub>) = <i>o</i>(1/<i>M</i>),{'  '}<i>f</i> = ℒ/<i>W</i>
@@ -310,8 +310,12 @@ const STEPS = [
       so the angle is non-circular — but there is no Motohashi identity for λ
       (ζ(2<i>s</i>)/ζ(<i>s</i>) is not GL(2)), the mollifier/family ratio is 1 where
       BHKM-type theory needs ≈1/4, and the provable bound sits a factor 14.04 from the
-      needed sign. The honest target, NEG-MOLL — a signed λ-weighted negative moment with
-      a short mollifier plus tail replacement — is <Stamp kind="OPEN" />. Route two, the
+      needed sign. Directive 17 then audited the target itself: literal NEG-MOLL
+      (per-piece bound plus tail) is insufficient and incomparable with MIN — a twist
+      decomposition satisfies it while MIN fails — so it is <Stamp kind="FALSIFIED" /> and
+      retired, not renamed. The repaired NEG-MOLL* (joint short margin plus one-sided
+      tail) is strictly stronger than MIN, forbidding cancellation MISS-SPEC permits,
+      and remains <Stamp kind="OPEN" />. Route two, the
       one-sided fourth moment <i>μ</i><sub>4</sub><sup>+</sup> = <i>o</i>(1/<i>M</i>): the implication
       to MIN is <Stamp kind="PROVED" />, the two-sided form is heuristically false by drift,
       and sign-definite/Fejér majorants restate the problem rather than improve it —
@@ -321,7 +325,7 @@ const STEPS = [
       complements was computed against the parity twist and a shuffle null: parity-blind,
       closed <Stamp kind="FALSIFIED" /> as a lead.</>
     ),
-    chalk: 'two live routes. neither close. U³ blind.',
+    chalk: 'literal NEG-MOLL retired. NEG-MOLL* stronger. μ₄⁺ strongest asset.',
   },
   {
     id: 'front-door',
@@ -334,7 +338,7 @@ const STEPS = [
       <>
         <span className="f-box f-big">Estimate ⟹ MIN ⟹ QG ⟹ GoldbachEventual</span>
         <span className="f-line" />
-        <span className="f-note-inline">737 theorems · 335 definitions · 25 content modules · Lean 4.36, core only</span>
+        <span className="f-note-inline">778 theorems · 343 definitions · 26 content modules · Lean 4.36, core only</span>
       </>
     ),
     note: (
@@ -344,9 +348,42 @@ const STEPS = [
       true. A future analytic lemma proving Estimate drops in and immediately yields MIN,
       quantitative Goldbach, and eventual Goldbach. Estimate itself is an explicit
       hypothesis, never an axiom: the chain is <Stamp kind="PROVED" />, the input is
-      <Stamp kind="OPEN" />. Goldbach, MIN and unconditional AVG-MAIN remain NOT proved.</>
+      <Stamp kind="OPEN" />. Goldbach, MIN, QG and unconditional AVG-MAIN remain NOT proved.</>
     ),
     chalk: 'the door is built. the estimate is not.',
+  },
+  {
+    id: 'negative-logic',
+    no: '13',
+    kicker: 'Directive 17 · the negative logic',
+    title: 'The minimal target, scoped precisely — QG caveat included.',
+    status: 'PROVED',
+    formulaLabel: 'MISS-SPEC is equivalent to MIN modulo a fixed side-input package. Literal NEG-MOLL does not imply MIN; a twist decomposition satisfies it. Repaired NEG-MOLL star and mu 4 plus are each strictly stronger than MIN and incomparable with each other. Quantitative Goldbach is logically weaker than MIN and open.',
+    formula: (
+      <>
+        MISS-SPEC ⇔ MIN <span className="f-note-inline">mod fixed side-input package</span>
+        <span className="f-line" />
+        <span className="f-struck">literal NEG-MOLL</span> ⇏ MIN
+        {'  ·  '}NEG-MOLL* &gt; MIN{'  ·  '}<i>μ</i><sub>4</sub><sup>+</sup> &gt; MIN
+        {'  ·  '}QG &lt; MIN <span className="f-ask">open</span>
+      </>
+    ),
+    note: (
+      <>The meta-result, with its scope stated or a referee will state it for us:
+      among <em>MIN-implying</em> targets under a <em>fixed side-input package</em>
+      (exact assembly, main identification, unsmoothing), MISS-SPEC is equivalent
+      to MIN — no strictly weaker sufficient target exists in that class, and any
+      piece-wise sufficient form like NEG-MOLL* is strictly stronger because it
+      forbids cancellation. That is <strong>not</strong> “no weaker target”:
+      quantitative Goldbach QG, <i>G</i>(<i>N</i>) ≥ <i>c·W</i>(<i>N</i>), is logically
+      weaker than MIN, remains <Stamp kind="OPEN" />, and attacking QG directly
+      (sign-definite / anti-concentration, twist test applied) is not ruled out.
+      The μ<sub>4</sub><sup>+</sup> conditional theorem is the strongest formal asset:
+      implication to MIN <Stamp kind="PROVED" />, statement <Stamp kind="OPEN" />.
+      Goldbach, MIN, QG and unconditional AVG-MAIN are NOT proved. Survey and
+      formalization drafts: <i>docs/papers/</i> in the repo.</>
+    ),
+    chalk: 'scoped: MIN-implying, fixed side inputs. QG weaker, open.',
   },
 ];
 

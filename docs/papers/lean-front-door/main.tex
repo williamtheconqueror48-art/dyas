@@ -1,0 +1,944 @@
+%% DYAS formalisation paper -- arXiv-ready source.
+%% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% (or latexmk -pdf main).  No submission is made by this source.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+  citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+\newcommand{\Prop}{\ensuremath{\mathtt{Prop}}}
+\newcommand{\Rat}{\mathbb{Q}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\MIN}{\mathrm{MIN}}
+\newcommand{\QG}{\mathrm{QG}}
+\newcommand{\openstatus}{\textsc{Open}}
+\newcommand{\proved}{\textsc{Proved}}
+\newcommand{\heuristic}{\textsc{Heuristic}}
+\newcommand{\model}{\textsc{Model}}
+\newcommand{\textonly}{\textsc{Text-only}}
+
+\definecolor{leanbg}{gray}{0.96}
+\lstdefinestyle{lean}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{leanbg},
+  frame=single, framerule=0.3pt, rulecolor=\color{gray!50},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, xleftmargin=0.5em, xrightmargin=0.5em,
+  literate={∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {≤}{{$\le$}}1
+    {≥}{{$\ge$}}1 {→}{{$\to$}}1 {∧}{{$\land$}}1 {¬}{{$\neg$}}1
+    {↔}{{$\leftrightarrow$}}1 {∈}{{$\in$}}1 {·}{{$\cdot$}}1
+    {𝔏}{{$\mathcal{L}$}}1 {κ}{{$\kappa$}}1 {η}{{$\eta$}}1
+}
+
+\title{A Hypothesis Interface for an Open Problem:\\
+  The DYAS Lean Front Door from a Single Estimate\\
+  to Eventual Goldbach, with a Strength Lattice\\
+  for the Missing Estimate}
+\author{The DYAS Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+DYAS is a public project that makes the binary Goldbach conjecture
+checkable: computation, a calculator with certificates, and Lean~4
+formalisation with explicit status labels.  This paper describes the
+formalisation interface built around a Liouville-weighted rough-complement
+count $\cL(N)$ whose sign, if uniformly negative at a positive multiple of
+the Hardy--Littlewood scale $W(N)$, would imply quantitative Goldbach.
+We do \emph{not} prove Goldbach, the sign statement (called $\MIN$), or any
+analytic estimate.  Instead we formalise, in core Lean~4.36 with no
+Mathlib, exactly what would follow from such an estimate and exactly how
+strong various candidate forms of it are.  The centrepiece is a single
+hypothesis \lean{Estimate : Prop} --- an exact decomposition
+$L=\mathrm{main}+E$, an identified main term
+$\mathrm{main}\le-\kappa W$, and a one-sided error bound
+$E\le(\kappa-c)W$ --- with a kernel-checked chain
+$\text{\lean{Estimate}}\to\MIN\to\QG\to\text{eventual Goldbach pair}$,
+where $\QG$ is quantitative Goldbach at scale $W$ and the last step is
+eventual, not the full conjecture.  Five candidate forms of the missing
+estimate are each proved sufficient for $\MIN$; equivalence is claimed
+only where it is true at the interface level, with every side input
+explicit (modulo main-term identification, modulo rough-count control,
+interface repackaging, or no converse).  Finite shadows of the parity
+twist and of a coefficient-objective linear-programming domination lemma
+are proved, including explicit countermodels for each violated domination
+coefficient.  A second module separates the strength of the two live
+analytic routes: the spectral error bound (MISS-SPEC) is equivalent to
+$\MIN$ at the same margin modulo the main term; the conjunction
+NEG-MOLL at a fixed allowance split is strictly stronger, with each
+clause alone incomparable with $\MIN$ (abstract countermodels, including
+one showing no allowance re-split works in general); and a one-sided
+fourth-moment bound $\mu_4^+$ on \emph{prescribed} windows implies
+$\MIN$ strictly, the strictness collapsing for freely chosen singleton
+windows.  Throughout, open analytic content appears only as explicit
+\Prop{} hypotheses, never as axioms: the axiom audit of every headline
+theorem uses only the standard Lean axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (or subsets).
+The research library comprises 778 theorems and 343 definitions in 26
+content modules (counted by \lean{grep '^theorem'} / \lean{grep '^def'}),
+plus a separate 45-theorem formalisation leg kernel-verifying Goldbach
+to $10^4$.  We state the limitations plainly: constants enter as exact
+decimal rational proxies, the conclusion is eventual, countermodels are
+abstract sequences not claimed to arise from the primes, and all genuine
+analytic estimates remain text-only.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lean~4; formalisation of open problems;
+hypothesis interfaces; Goldbach conjecture; parity barrier; axiom audit;
+countermodels.
+
+\medskip
+\noindent\textbf{Artifact:} \cite{dyas-repo}
+\url{https://github.com/williamtheconqueror48-art/dyas}
+(research Lean in \lean{research/lean/}, claim index in
+\lean{research/lean/INDEX.md}; see \S\ref{sec:repro}).
+
+\section{Introduction}
+\label{sec:intro}
+
+Formalising an open problem is a different activity from formalising a
+theorem.  For a theorem, the kernel checks a proof.  For an open problem,
+there is no proof to check; what can be checked is the \emph{shape of the
+gap}: that a precisely stated missing estimate would indeed close the
+problem, that weaker-looking variants would not, that certain method
+classes cannot close it at all, and that no part of the gap has been
+quietly assumed.  Done carelessly, such an exercise is worse than useless:
+an interface that smuggles the conclusion into a definition, or an
+``equivalence'' that holds only after an unproved side input is absorbed
+silently, manufactures confidence.  Done carefully, it is a contract: any
+future analytic work can be checked against a fixed target, and any
+claimed route can be tested for whether it is equivalent to the target,
+strictly stronger, or simply insufficient.
+
+DYAS (Greek $\delta\upsilon\acute\alpha\varsigma$, ``pair'') is a public
+project organised around this discipline for the binary Goldbach
+conjecture: every even integer $N\ge 4$ is a sum of two primes
+\cite{hardy-littlewood1923}.  Its public claims carry status labels ---
+\proved{} (literature theorem or kernel-checked Lean statement),
+\textsc{Verified-to-bound} (finite computation, never a proof),
+\textsc{Conjectured}, \heuristic{} --- and the binary conjecture itself is
+labelled \openstatus{} everywhere it appears.  Neighbouring results are
+cited, not claimed: Chen's ``$1+2$'' theorem \cite{chen1973}, the ternary
+Goldbach theorem \cite{helfgott2013major,helfgott2013minor}, and the
+published verification frontier $4\times10^{18}$
+\cite{oliveira-herzog-pardi2014}.
+
+This paper is about one part of DYAS: the Lean~4 research library
+\cite{lean4} that formalises the implication structure around a specific
+proposed route to Goldbach, described in \S\ref{sec:setting}.  The route
+reduces Goldbach to a sign statement $\MIN$ about a Liouville-weighted
+count $\cL(N)$.  $\MIN$ is open, and nothing in this paper proves it.
+What is proved, and kernel-checked, is:
+
+\begin{enumerate}[label=(C\arabic*),leftmargin=3.2em]
+\item \textbf{A single front door.} One hypothesis definition
+  \lean{Estimate} (\S\ref{sec:frontdoor}) and the chain
+  \lean{Estimate} $\to\MIN\to\QG\to$ \lean{GoldbachEventual}, including a
+  concrete instantiation for the actual counts
+  (\lean{concrete_estimate_implies_goldbach}).
+\item \textbf{Five forms, honestly compared.} Five candidate forms of the
+  missing estimate, each proved sufficient for $\MIN$, with converses
+  proved only where they hold and side inputs named
+  (\S\ref{sec:fiveforms}).
+\item \textbf{No-go shadows.} The parity-twist value violates $\MIN$ and
+  the \lean{Estimate} error bound at every margin; small-divisor profile
+  statistics are blind (the prime $11$ versus $121=11^2$); and a
+  coefficient-objective LP domination lemma is formalised in finite form
+  with necessity countermodels (\S\ref{sec:nogo}).
+\item \textbf{A strength lattice.} MISS-SPEC (one-sided spectral error)
+  is equivalent to $\MIN$ at the same margin modulo main-term
+  identification; NEG-MOLL (short-mollifier moment bound \emph{and} tail
+  replacement bound, at a fixed allowance split) is strictly stronger,
+  each clause alone incomparable with $\MIN$; $\mu_4^+$ on prescribed
+  windows implies $\MIN$ strictly, and the prescription is exactly where
+  the strictness lives (\S\ref{sec:lattice}).
+\item \textbf{An auditable artifact.} Core Lean~4.36, no Mathlib, no
+  \lean{sorry}/\lean{admit}/\lean{native_decide}, no project axioms;
+  hypotheses are \Prop{}-valued definitions taken as arguments;
+  \lean{#print axioms} audits use only standard axioms; a claim index maps
+  every report and site claim to a theorem, a hypothesis definition, or
+  \textonly{} with a reason (\S\ref{sec:design}, \S\ref{sec:repro}).
+\end{enumerate}
+
+The intended audience is the interactive theorem proving / formalised
+mathematics community (ITP/CPP/JFR) as much as analytic number theorists:
+the mathematical content is elementary once the interface is fixed, and
+that is the point.  The contribution is a worked example of how to
+formalise around an open problem so that the formalisation cannot be
+mistaken for progress on the problem itself, while still being strong
+enough to kill insufficient routes and to price sufficient ones.
+
+\begin{remark}[What this paper is not]
+It is not a proof of Goldbach, of $\MIN$, of separation, or of any
+spectral, moment, mollifier or sieve estimate.  It is not a claim that
+the $\cL$-route is the most promising route to Goldbach, nor that the
+analytic heuristics quoted (main-term constant, twist value, provable
+bound) are formalised; they enter as labelled rational proxies or as
+text-only background (\S\ref{sec:limitations}).  Countermodels are
+abstract rational sequences separating implication shapes; they are not
+arithmetic counterexamples and are never presented as such.
+\end{remark}
+
+\section{Mathematical setting}
+\label{sec:setting}
+
+Fix an even integer $N$ and $z=\lfloor N^{1/3}\rfloor$.  Call an integer
+$m$ \emph{$z$-rough} if no prime $\ell\le z$ divides $m$.  For primes
+$p\le N/2$ consider the complement $N-p$.  A $z$-rough complement is
+either prime or a product of two primes (semiprime): three prime factors
+each exceeding $z$ would exceed $z^3$, and the formalisation makes this
+precise at the chosen $z$ (\lean{rough_prime_or_semiprime} in the
+\lean{RoughComplement} module; cube-root choice is the explicit
+predicate \lean{IsCubeRoot z N}, i.e.\ $z^3\le N<(z+1)^3$).  Define counts
+over $p\le N/2$ prime:
+\begin{align*}
+  R(N) &= \#\{p : N-p \text{ is $z$-rough}\},\\
+  G(N) &= \#\{p : N-p \text{ is prime}\},\\
+  S(N) &= \#\{p : N-p \text{ is $z$-rough, not prime}\},
+\end{align*}
+so $G(N)$ is the unordered Goldbach count (smaller prime first), and
+\begin{equation}
+  R(N)=G(N)+S(N). \label{eq:RGS}
+\end{equation}
+Weighting instead by the Liouville function $\lambda$ (with
+$\lambda(m)=(-1)^{\Omega(m)}$) on rough complements gives
+\begin{equation}
+  \cL(N)=\sum_{\substack{p\le N/2\\ p\ \mathrm{prime}}}
+    \rho_N(N-p)\,\lambda(N-p),
+  \qquad
+  \rho_N(m)=\mathbf 1[m\ z\text{-rough}].
+  \label{eq:Ldef}
+\end{equation}
+A prime complement contributes $\lambda=-1$ and a semiprime complement
+contributes $\lambda=+1$, whence the exact identity
+\begin{equation}
+  \cL(N)=S(N)-G(N),
+  \qquad\text{and therefore}\qquad
+  2G(N)=R(N)-\cL(N),\quad G(N)-S(N)=-\cL(N).
+  \label{eq:identities}
+\end{equation}
+These identities are elementary and are proved for the concrete counts
+in Lean (\lean{concrete_identities}, \S\ref{sec:frontdoor}); no analytic
+input is involved.  Their consequence is that a uniformly negative sign
+for $\cL$ is quantitative Goldbach with room to spare: if
+$\cL(N)\le -c\,W(N)$ then $G(N)\ge G(N)-S(N)=-\cL(N)\ge c\,W(N)$, using
+$S(N)\ge0$.
+
+The scale is the Hardy--Littlewood scale
+$W(N)=\frac{N}{\log^2 N}\prod_{\ell\mid N,\,\ell\ \mathrm{odd}}
+\frac{\ell-1}{\ell-2}$ \cite{hardy-littlewood1923}.  $W$ itself is
+\emph{not} formalised (core Lean has no real logarithm in this library;
+see \S\ref{sec:design}): in Lean $W$ is an abstract positive rational
+sequence supplied by the caller, and every statement is relative to it.
+This is a deliberate interface decision, discussed in
+\S\ref{sec:limitations}.
+
+\begin{definition}[$\MIN$, $\QG$, eventual Goldbach; all \openstatus{}]
+\label{def:min}
+$\MIN(L,W)$ is $\exists c>0$, $\exists N_0$, for all even $N\ge N_0$,
+$L(N)\le -c\,W(N)$ (\lean{MinStatement}).  $\QG(G,W)$ is
+$\exists c>0$, $\exists N_0$, for all even $N\ge N_0$,
+$c\,W(N)\le G(N)$ (\lean{QuantitativeGoldbach}).
+\lean{GoldbachEventual} is $\exists N_0$, for all even $N\ge\max(N_0,4)$,
+there is a prime $p\le N/2$ with $N-p$ prime.  None of the three is
+asserted anywhere in the library.
+\end{definition}
+
+Heuristically \cite{hardy-littlewood1923,iwaniec-kowalski2004},
+$R(N)/W(N)$ is centred near $C_2(1+\ln 2)\approx1.1178$ and
+$\cL(N)/W(N)\to C_2(\ln 2-1)=:-\kappa_0$ with
+$\kappa_0=C_2(1-\ln2)\approx0.2025725$, $C_2$ the twin-prime constant
+(\heuristic{}).  Two further constants organise the discussion.  The
+\emph{parity twist} value $+0.9152\approx2C_2\ln2$ is the value
+$\cL'/W$ takes in the standard parity countermodel in which prime and
+semiprime complements are exchanged ($G'=0$, $S'=0.9152\,W$); the
+corresponding Type-I ceiling --- no argument using only Type-I (small
+divisor / distribution-level) information can beat it --- is a theorem
+about an abstract class in the analytic literature
+\cite{friedlander-iwaniec2010,iwaniec-kowalski2004}, while the twist
+value itself is a \model{} quantity.  And a provable pointwise bound
+$|\cL(N)|\le2.6406\,W(N)$ with unknown sign is quoted from sieve
+arguments (\textonly{} here).  In Lean these three numbers enter only as
+exact decimal rational proxies
+\[
+  \lean{kappaProxy}=20257/100000,\qquad
+  \lean{twistProxy}=9152/10000,\qquad
+  \lean{provableProxy}=26406/10000,
+\]
+and \lean{constants_audit} proves the arithmetic between proxies:
+ordering, the gap $0.9152+0.20257=1.11777$, and the factor-14 shortfall
+$2.6406+0.20257=2.84317>14\times0.20257$.  The analytic values behind the
+proxies are not asserted.  The shortfall is the quantitative content of
+``the sign is the whole problem'': current provable bounds are an order
+of magnitude too weak, and on the wrong side of the twist, to determine
+even the sign of $\cL/W$.
+
+\section{Design: hypotheses, never axioms}
+\label{sec:design}
+
+\subsection{The rule}
+
+Every open analytic statement in the library is a \Prop{}-valued
+definition, and every theorem using it takes it as an explicit argument.
+There are no project \lean{axiom} declarations, no \lean{sorry}, no
+\lean{admit}, no \lean{native_decide}.  The distinction matters: an axiom
+\lean{axiom estimate : Estimate ...} would make every downstream theorem
+depend on it invisibly except through an axiom audit, and would let a
+careless reader cite ``\lean{concrete_estimate_implies_goldbach}'' as if
+unconditional.  A hypothesis argument cannot be dropped: the type of the
+headline theorem displays the debt.  The axiom audit (\S\ref{sec:repro})
+then certifies the complementary fact, that no debt is hidden elsewhere:
+headline theorems depend only on \lean{propext}, \lean{Classical.choice},
+\lean{Quot.sound}, or subsets.
+
+Three statement shapes recur.  \emph{Abstract sequences:}
+$L,\mathrm{main},E,W:\Nat\to\Rat$, with eventual one-sided bounds
+\lean{MainTermBound} ($\mathrm{main}(N)\le-\kappa W(N)$ for large even
+$N$) and \lean{ErrorEstimate} ($E(N)\le K W(N)$ for large even $N$).
+\emph{Concrete counts:} \lean{Lseq}, \lean{Rseq}, \lean{Sseq},
+\lean{Gseq} built from the actual finite counts in the
+\lean{LiouvilleLimit} module, where primality is the divisor definition
+($n\ge2$ and every divisor is $1$ or $n$) and roughness, the Liouville
+sign, and the sums are computable finite definitions.  \emph{Finite
+shadows:} statements about explicit rationals, lists, or small concrete
+values (e.g.\ $(R,G,S,\cL)=(8,6,2,-4)$ at $N=100$, $z=4$, by kernel
+\lean{decide}), which are the formalisable residue of analytic claims
+whose full form is text-only.
+
+\subsection{Core Lean, no Mathlib}
+
+The library uses Lean~4.36.0 core only: no Mathlib
+\cite{mathlib2020}, rationals throughout, no reals, no logarithm, no
+complex numbers, no characters or $L$-functions.  This is a constraint
+with a purpose.  The interface theorems are elementary --- eventual
+quantifier manipulation, one-sided inequalities over $\Rat$, a finite
+Markov step, explicit countermodels --- and core Lean forces the
+formalisation to contain exactly that elementary content and nothing
+else.  Anything requiring analysis (Siegel--Walfisz, the circle method,
+spectral reciprocity, Dickman $\rho$, Mertens/PNT inputs, sieve
+constants) is thereby \emph{incapable} of being silently formalised; it
+must appear as a hypothesis field or be labelled \textonly{}.  The cost
+is real: elementary rational facts that Mathlib would discharge by
+\lean{positivity}/\lean{gcongr} are proved by hand or by core
+\lean{grind}/\lean{omega}, and an Archimedean step for $\Rat$
+(\lean{exists_nat_gt_rat}) had to be proved from \lean{Rat.ceil}.  We
+judge the trade correct for an interface artifact, and flag it as a
+limitation for anyone wanting to extend the library toward analysis
+(\S\ref{sec:limitations}): the natural next step, if analytic content is
+ever to be formalised rather than hypothesised, is a Mathlib-based
+companion, not a silent weakening of the present discipline.
+
+\subsection{The claim index}
+
+\lean{research/lean/INDEX.md} maps every research report and every site
+claim to one of: a named kernel-checked theorem (\proved{}), a hypothesis
+definition (\textsc{Hypothesis}), a finite computation
+(\textsc{Verified-to-bound}, interface only), or \textonly{} with the
+reason core Lean cannot carry it.  \lean{Index.lean} kernel-checks the
+headline names with \lean{#check} across all modules, so a renamed or
+deleted declaration breaks the build; \lean{Audit.lean} collects
+\lean{#print axioms} lines for headline theorems.  The index is part of
+the artifact, not documentation after the fact: it is where a reader
+verifies that, e.g., ``ternary Goldbach'' and ``Chen'' appear as
+literature statement definitions only, never as Lean theorems.
+
+\section{The front door: one Estimate, one chain}
+\label{sec:frontdoor}
+
+\begin{definition}[The single Estimate; \openstatus{}]
+\label{def:estimate}
+\begin{lstlisting}[style=lean]
+def Estimate (L main E W : Nat -> Rat) (kappa c : Rat) : Prop :=
+  0 < c /\ c < kappa /\ (forall N, L N = main N + E N)
+    /\ MainTermBound main W kappa
+    /\ ErrorEstimate E W (kappa - c)
+\end{lstlisting}
+(Unicode in the source is rendered in ASCII here and below; names and
+structure are verbatim.)  That is: an exact decomposition
+$L=\mathrm{main}+E$, an identified main term
+$\mathrm{main}\le-\kappa W$ eventually, and a one-sided error bound
+$E\le(\kappa-c)W$ eventually, with margin $0<c<\kappa$.
+\lean{EstimateAtProxy} instantiates $\kappa=\lean{kappaProxy}=0.20257$.
+Whether the true main term is identified at this $\kappa$, and whether
+$E$ --- intended as a spectral/minor-arc error with phases intact ---
+satisfies the bound, is analytic input.  The spectral nature of $E$ is
+not formalised; $E$ is an abstract sequence.
+\end{definition}
+
+One-sidedness is the whole point: no lower bound on $E$ is required, so
+the Estimate is the weakest shape of its kind --- error at most
+$(1-\delta)|\mathrm{main}|$ with $\delta=c/\kappa$ --- that still forces
+the sign.  The pointwise step is two lines of ordered-field arithmetic
+(\lean{estimate_pointwise}, reusing the parity-duality module's
+\lean{dual_error_implies_min}); the content is in fixing the shape and
+refusing to strengthen it for convenience.
+
+\begin{theorem}[The kernel chain; conditional, \proved{}]
+\label{thm:chain}
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em]
+\item \lean{estimate_implies_min}: \lean{Estimate} $\Rightarrow\MIN$,
+  margin $c$ preserved.
+\item \lean{min_implies_qg}: $\MIN\Rightarrow\QG$ under
+  \lean{EventualIdentities} ($L=S-G$, $R=G+S$, $S\ge0$, $W>0$ for large
+  even $N$), margin preserved since $G\ge G-S\ge cW$.
+\item \lean{qg_implies_goldbachEventual}: $\QG$ for the concrete count
+  \lean{Gseq} at a positive scale $\Rightarrow$
+  \lean{GoldbachEventual}.
+\item \lean{concrete_estimate_implies_goldbach}: an \lean{Estimate} for
+  the concrete sequence \lean{Lseq z} (cube-root choice $z$ at every large
+  even $N$, positive scale $W$) gives
+  $\MIN\land\QG\land\lean{GoldbachEventual}$.
+\end{enumerate}
+\end{theorem}
+
+The concrete identities feeding (ii) are proved, not hypothesised:
+\lean{concrete_identities} gives $\cL=S-G$, $R=G+S$, $2G=R-\cL$ over
+$\Rat$ for even $N\ge4$ and cube-root $z$, reusing
+\lean{LiouvilleLimit}; \lean{concrete_eventual_identities} packages them
+into the eventual interface.  Abstract companions
+(\lean{two_mul_G_eq_R_sub_L}, \lean{G_sub_S_eq_neg_L},
+\lean{separation_pointwise_iff}: $2S+cW\le R\iff L\le-cW$ given the
+identities, \lean{separation_iff_min'}, the frontier form
+$R\ge AW$, $S\le BW$, $A-2B\ge c\Rightarrow G-S\ge cW$ with exact frontier
+$B=A/2$, and \lean{liouville_le_iff'}:
+$L\le(1-\eta)R\iff\eta R\le2G$) make explicit that separation, frontier
+bounds and Liouville bounds are the same statement wearing different
+constants, once \eqref{eq:identities} is granted.  Two boundary markers
+are worth naming.  BL1, the bound $L\le(1-\eta)R$ with $\eta>0$ and
+$R\ge c'W$, reaches $\QG$ but not $\MIN$ (\lean{bl1_implies_qg}); the gap
+to form (v) below is exactly $\eta>1$ versus $\eta>0$.  And a negative
+Liouville limit $L/W\to l<0$ would give $\MIN$ at margin $-l/2$
+(\lean{min_of_liouville_limit'}); the limit, heuristic value $-0.20257$,
+is \openstatus{}/\heuristic{}, only the conditional step is proved.
+
+\begin{remark}[Eventual, not full]
+\lean{GoldbachEventual} leaves finitely many small even $N$ unchecked.
+Closing those is finite computation --- in DYAS, the separate
+formalisation leg kernel-verifies every even $m$, $4\le m\le10000$, is a
+sum of two primes (\lean{Dyas.goldbach_up_to_10000}, 45 theorems), and
+the compute leg verifies far beyond that --- but no finite check closes
+the universal statement: \lean{verified_to_bound_not_universal'} proves
+the quantifier fact that verified-to-bound never implies universal, and
+\lean{averaged_not_pointwise'} records the analogous gap behind every
+almost-all result.  The chain therefore ends at ``eventual'' by design,
+and the paper never upgrades it.
+\end{remark}
+
+\section{Five forms of the missing estimate}
+\label{sec:fiveforms}
+
+The research programme that produced the front door listed five
+candidate forms of the missing estimate and called them, loosely,
+``equivalent-strength''.  Formalising them forced the honest version:
+all five are sufficient; equivalence holds only in specific senses.
+Each form is a \Prop{} hypothesis (\lean{Form1}--\lean{Form5} in
+\lean{FrontDoor.lean}, 45 theorems); \lean{five_forms_sufficient}
+packages the five implications into $\MIN$ (hence, with eventual
+identities, into $\QG$ and concretely into an eventual pair).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Form & Statement (eventually, even $N$) & Converse status \\
+\midrule
+(i) \lean{Form1} & $\MIN$ itself: $L\le-cW$, $c>0$ &
+  Identity.  The target, not an input.\\
+(ii) \lean{Form2} & $\exists\,\mathrm{main},E,\kappa,c$:
+  \lean{Estimate} (spectral/minor-arc error) &
+  $\MIN\Rightarrow$\lean{Form2} given two-sided main identification
+  $-\kappa W\le\mathrm{main}\le-\kappa W$
+  (\lean{min_implies_form2_of_main}, margin shrunk below $\kappa$ by
+  \lean{exists_margin_below}).  Equivalent modulo the main term: a
+  relocation of $\MIN$ onto $E$, not a weakening.\\
+(iii) \lean{Form3} & Fourth-moment window: mean $\mu\le-m$,
+  $\mu_4^+<(m-c)^4/M$, window covers $L(N)/W(N)$ &
+  No converse claimed.  Sufficiency via the finite Markov step
+  (\S\ref{sec:mu4}).\\
+(iv) \lean{Form4} & Friedlander--Iwaniec axiom (B) band form
+  \cite{friedlander-iwaniec2010}: $L=B_1+B_2$, $B_1\le-\kappa W$,
+  $B_2\le(\kappa-c)W$ &
+  \lean{Form4}$\iff$\lean{Form2} by repackaging
+  (\lean{form4_iff_form2}): interface equivalence only.  The FI(B) band
+  evaluation for $a_m=\mathbf1[N-m\text{ prime}]$ is not formalised.\\
+(v) \lean{Form5} & $L\le(1-\eta)R$, $\eta>1$, and $R\ge c'W$ &
+  $\MIN\iff$\lean{Form5} modulo two-sided rough-count control
+  $c'W\le R\le KW$ (\lean{min_iff_form5_of_R_bounds},
+  $\eta=1+c/K$; forward margin $(\eta-1)c'$).  The $R\asymp W$ control
+  is analytic input, not asserted.\\
+\bottomrule
+\end{tabular}
+\caption{The five forms.  Sufficiency for $\MIN$ is proved for all five;
+equivalence only as stated.  Every form is \openstatus{}.}
+\label{tab:fiveforms}
+\end{table}
+
+Two lessons generalise beyond DYAS.  First, ``equivalent forms of the
+missing estimate'' is a claim that decomposes, under formalisation, into
+a list of side inputs of very different analytic status: main-term
+identification (expected, but itself requiring proof at the stated
+$\kappa$), rough-count control $R\asymp W$ (sieve-accessible in
+principle), FI(B) band evaluation (the actual content of form (iv),
+invisible at the interface), and window covering with mean location
+(the actual content of form (iii)).  An interface that bundles these
+into the word ``equivalent'' hides exactly the information a route
+comparison needs.  Second, form (iv) shows the failure mode in pure
+form: at the Lean interface \lean{Form4} and \lean{Form2} are literally
+the same shape, so their equivalence is a repackaging theorem with zero
+analytic content.  Stating it as such --- and refusing to call it
+analytic equivalence --- is what keeps the artifact honest.
+
+\section{No-go shadows: twist, profiles, LP domination}
+\label{sec:nogo}
+
+\subsection{The twist test}
+
+\begin{theorem}[Twist violation; \proved{} finite shadow]
+For all $W>0$, $c>0$: $\neg\,(0.9152\,W\le-cW)$
+(\lean{min_false_at_twist}), and the \lean{Estimate} error bound fails at
+the twist: the twist error $(0.9152+0.20257)W=1.11777W$ strictly exceeds
+every admissible allowance $(0.20257-c)W$
+(\lean{estimate_error_false_at_twist}).  Abstractly, inputs true in a
+model where the conclusion fails cannot imply the conclusion
+(\lean{twist_test}).
+\end{theorem}
+
+The analytic content behind this --- that Type-I information at any
+level is consistent with the twist value, so any valid proof of $\MIN$
+must use an input false in the twist model, i.e.\ parity-sensitive
+cancellation \cite{friedlander-iwaniec2010,iwaniec-kowalski2004} --- is
+\textonly{}/\model{} here.  What Lean proves is the finite shadow that
+makes the test mechanical: a proposed route whose hypotheses hold at
+$L'=+0.9152W$ and which concludes $\MIN$ is unsound, and the gap is one
+of sign, not size --- the provable bound $|\cL|\le2.6406W$ does not
+separate $+0.9152W$ from $-cW$.  Every candidate route in the programme
+is required to pass this gate by naming its twist-false input.
+
+Profile blindness is the same barrier at finite level:
+\lean{typeI_profile_blind} proves that the prime $11$ and the semiprime
+$121=11^2$ have identical small-divisor profiles at level $7$
+($[2,3,5,7]$), so no statistic of the profile separates them; and
+\lean{method_class_cannot_prove'} proves the abstract shape: a method
+invariant under a sign-flipping transformation cannot compute a target
+that the transformation moves.
+
+\subsection{Coefficient-objective LP domination}
+
+Weighting the three complement masses $G,S,\mathrm{Oth}\ge0$ (prime,
+rough-semiprime, other) by coefficients gives an objective
+$O_c=-c_GG+c_SS+c_O\mathrm{Oth}$ (\lean{coeffObjective}), a finite form
+of attempts to prove $\MIN$ by bounding a friendlier weighted count.
+The exact excess identity
+\begin{equation}
+  O_c-(S-G)=(1-c_G)G+(c_S-1)S+c_O\,\mathrm{Oth}
+  \label{eq:excess}
+\end{equation}
+is proved (\lean{coeffObjective_sub_L}), and everything reads off it:
+domination coefficients $c_G\le1$, $c_S\ge1$, $c_O\ge0$ are sufficient
+($O_c\ge L$ on nonnegative masses, so $O_c\le-cW$ implies the $\MIN$
+bound at that point; \lean{coeffObjective_ge_L},
+\lean{min_of_coeffObjective}); equality holds iff each excess term
+vanishes, so margin is lost exactly where a coefficient is strict on
+positive mass (\lean{coeffObjective_eq_L_iff}); and each violated
+coefficient has an explicit countermodel with $O_c<0<L$ (resp.\
+$O_c<0=L$ for $c_O$), so coefficient logic alone cannot imply $\MIN$
+(\lean{coeff_necessity_cS}, \lean{coeff_necessity_cG},
+\lean{coeff_necessity_cO}; normalised form).  The multi-scale cap ---
+any convex combination of scale bounds each $\ge KW$ is $\ge KW$
+(\lean{convex_combination_cap}) --- is the finite shadow of an analytic
+LP-duality statement (Type-I totals plus switching caps have optimum
+exactly $2.6406W$, dual certificate $\delta_{\alpha=1/3}$) which is
+\model{}/\textonly{} and not formalised.  The pattern is the one this
+paper advocates: formalise the finite/algebraic core exactly, label the
+analytic shell, and prove necessity by countermodel rather than by
+intuition.
+
+\section{Directive 17: the strength lattice}
+\label{sec:lattice}
+
+Two routes survived the programme's audits as live, both \openstatus{}
+and neither close: (1) spectral reciprocity, via a signed
+$\lambda$-weighted negative moment with a short mollifier (NEG-MOLL)
+whose combined spectral error is MISS-SPEC; and (2) the one-sided fourth
+moment $\mu_4^+=o(1/M)$ on dyadic windows.  A third input,
+Friedlander--Iwaniec axiom (B), is calibration only.  The
+\lean{Directive17.lean} module (41 theorems) separates the strength of
+these hypothesis shapes over abstract rational sequences, with every
+decomposition, main-term and scale side input explicit.  Its definitions:
+\lean{MinAtMargin} ($\MIN$ at fixed margin $c$), \lean{MissSpec}
+($E\le(\kappa-c)W$ eventually; definitionally the Directive-15
+definition, \lean{missSpec_eq_directive15}), \lean{MainIdentified}
+(two-sided main term), \lean{ShortMoment} and \lean{TailClause}
+(one-sided bounds at allowances $a$, $b$), \lean{NegMoll} their
+conjunction, and \lean{Mu4Plus} on prescribed windows (\S\ref{sec:mu4}).
+
+\begin{theorem}[MISS-SPEC $\iff\MIN$ modulo main term; \proved{}]
+\label{thm:missspec}
+Given the exact decomposition $L=\mathrm{main}+E$ and
+\lean{MainIdentified} at $\kappa$,
+$\lean{MissSpec}\ E\ W\ \kappa\ c\iff\lean{MinAtMargin}\ L\ W\ c$ at the
+\emph{same} margin (\lean{missSpec_iff_minAtMargin}); existential-margin
+form \lean{missSpecExists_iff_min}.  Each direction uses one side of the
+main-term identification: MISS-SPEC $\Rightarrow\MIN$ needs
+$\mathrm{main}\le-\kappa W$; $\MIN\Rightarrow$ MISS-SPEC needs
+$-\kappa W\le\mathrm{main}$, the error bound being $\MIN$ relocated.
+\end{theorem}
+
+The corollary for route selection is a logic fact, not an analytic one:
+no statement strictly weaker than $\MIN$ (modulo the side inputs) can
+imply $\MIN$, so MISS-SPEC is not a reduction of the problem but a
+relocation of it onto the spectral error.  What can be weaker is the
+\emph{proof difficulty} of a piece; statement strength and proof
+difficulty must not be conflated.  The same applies to the combined
+error $\mathrm{short}+\mathrm{tail}$ (\lean{combined_iff_minAtMargin}).
+
+\begin{theorem}[NEG-MOLL: conjunction strictly stronger; clauses
+  incomparable; \proved{} with countermodels]
+\label{thm:negmoll}
+Given $L=\mathrm{main}+\mathrm{short}+\mathrm{tail}$,
+$\mathrm{main}\le-\kappa W$, $W\ge0$, and allowances $a+b\le\kappa-c$,
+\lean{NegMoll} $\Rightarrow\MIN$ at margin $c$
+(\lean{minAtMargin_of_negMoll}, \lean{min_of_negMoll}).  But at fixed
+allowances, modulo decomposition and identified main term
+($W\equiv1$, $\mathrm{main}\equiv-1$, $\kappa=1$ in the countermodels):
+\begin{itemize}[leftmargin=1.6em]
+\item \lean{TailClause} alone $\not\Rightarrow\MIN$
+  ($\mathrm{tail}\equiv0$, $\mathrm{short}\equiv2$, $L\equiv1$;
+  \lean{tail_alone_not_implies_min}), and symmetrically
+  \lean{ShortMoment} alone $\not\Rightarrow\MIN$
+  (\lean{short_alone_not_implies_min}).  Neither clause is redundant;
+  dropping one loses $\MIN$ entirely, not a constant factor.
+\item $\MIN\not\Rightarrow$\lean{ShortMoment} at a fixed allowance, even
+  when \lean{TailClause} and the combined MISS-SPEC bound hold
+  (cancellation $\mathrm{short}\equiv100$, $\mathrm{tail}\equiv-100$,
+  $L\equiv-1$; \lean{min_not_implies_short}), and symmetrically for
+  \lean{TailClause} (\lean{min_not_implies_tail}).  Hence the
+  conjunction at a fixed split is strictly stronger than $\MIN$ and than
+  the combined bound: bounding pieces separately forbids cancellation
+  that MISS-SPEC permits.
+\item No allowance re-split saves the conjunction in general:
+  $\mathrm{short}(N)=N$, $\mathrm{tail}(N)=-N$ satisfies $\MIN$, the
+  decomposition, main-term identification and the combined bound, but
+  \lean{ShortMoment} fails at \emph{every} fixed allowance
+  (\lean{min_no_short_allowance}).  A split exists only under an extra
+  lower-bound input on one piece --- bounding $\mathrm{tail}$ above
+  needs $\mathrm{short}$ bounded \emph{below}, i.e.\ no cancellation
+  hiding in the short piece
+  (\lean{tailClause_of_min_of_short_lower}).
+\end{itemize}
+\lean{negMoll_strictness_summary} and \lean{strength_lattice_summary}
+package the lattice.
+\end{theorem}
+
+\begin{remark}[Literal versus repaired NEG-MOLL; \textonly{}]
+The analytic report behind this module additionally shows that the
+\emph{literal} per-piece mollifier bound originally proposed is
+insufficient and incomparable with $\MIN$ (it holds in a twist
+decomposition where $\MIN$ fails, by a scale computation), and retires
+it; the Lean \lean{NegMoll} is the repaired fixed-allowance conjunction
+above.  That scale argument is analytic and text-only; Lean proves the
+abstract lattice for the repaired shape and the countermodels.  Keeping
+the two apart --- and retiring the literal form rather than renaming it
+--- is again the discipline this paper is about.
+\end{remark}
+
+\subsection{The fourth-moment implication}
+\label{sec:mu4}
+
+For a finite list $fs$ of rationals with mean $\mu$, the one-sided
+fourth moment is
+$\mu_4^+(\mu,fs)=|fs|^{-1}\sum_{f\in fs}((f-\mu)_+)^4$
+(\lean{mu4plus} in \lean{FourthMoment.lean}).  The finite Markov step
+(\lean{window_all_le_of_mu4plus_lt}) says: if the mean is located,
+$\mu\le-m$, and $\mu_4^+<(m-c)^4/|fs|$, then \emph{every} window value
+satisfies $f\le-c$ --- a single exceptional value above $-c$ would
+already exhaust the moment budget.  This threshold form is the weakest
+that still forces pointwise control, and it is what both \lean{Form3}
+and \lean{Mu4Plus} hypothesise.  The analytic inputs --- dyadic windows
+covering every large even $N$, mean location, $\mu_4^+=o(1/M)$ --- are
+exactly the fields of the hypothesis; none is asserted.
+
+\begin{theorem}[$\mu_4^+$ strictness is prescription; \proved{}]
+\label{thm:mu4}
+\lean{Mu4Plus} on prescribed windows $\Rightarrow\MIN$
+(\lean{min_of_mu4Plus}).  $\MIN\not\Rightarrow$\lean{Mu4Plus} for
+arbitrary prescribed windows: $L\equiv-1$, $W\equiv1$ satisfies $\MIN$
+at margin $1$, but prescribed windows $[-1,100]$ have forced mean
+$99/2$, incompatible with a located mean $\mu\le-m<0$
+(\lean{min_not_implies_mu4Plus_prescribed}).  With freely chosen
+singleton windows $\mathrm{win}(N)=[L(N)/W(N)]$, $\MIN$ (plus $W>0$)
+does imply \lean{Mu4Plus} (\lean{mu4Plus_singleton_of_min}): the
+separation collapses.  Hence an analytic $\mu_4^+$ statement must fix
+the windows before the estimate, or it is $\MIN$ restated.
+\lean{mu4Plus_strictness_summary} packages the three facts.  Finally
+$\mu_4^+\le\mu_4^{\mathrm{two\text{-}sided}}$ always, strictly in
+general ($[-2]$ at centre $0$: $0<16$; \lean{mu4plus_le_mu4two},
+\lean{mu4plus_strictly_weaker}): one-sided control is the weaker
+hypothesis, which is the point of the route, since the two-sided form
+is heuristically false by drift (\heuristic{}/\textonly{}).
+\end{theorem}
+
+In lattice form, modulo decomposition and main-term identification (and
+prescribed windows for $\mu_4^+$):
+\[
+  \text{NEG-MOLL (fixed split)}\Rightarrow
+  \text{combined}=\text{MISS-SPEC}\iff\MIN
+  \Leftarrow\mu_4^+\text{ (prescribed), strictly,}
+\]
+with \lean{ShortMoment} and \lean{TailClause} each incomparable with
+$\MIN$.  No arrow into $\MIN$ from a single clause; no arrow out of
+$\MIN$ into a single clause, the conjunction, or prescribed-window
+$\mu_4^+$.  Every hypothesis remains \openstatus{}.
+
+\section{Implementation, counts and reproducibility}
+\label{sec:repro}
+
+The research library (\lean{research/lean/}, package
+\lean{dyas-research}) and the site formalisation leg
+(\lean{formalisation/}, package \lean{dyas}) are separate Lake projects,
+both pinned to \lean{leanprover/lean4:v4.36.0} by \lean{lean-toolchain},
+both core-only (the \lean{lakefile.toml} files declare a single
+\lean{lean_lib} and no dependencies).  Reproduction is:
+\begin{lstlisting}[style=lean]
+cd research/lean && lake build      # DyasResearch, incl. FrontDoor,
+                                    # Directive17, Index, Audit
+cd formalisation && lake build      # Dyas, bound-10000 leg
+\end{lstlisting}
+Counts, by \lean{grep -c '^theorem'} and \lean{grep -c '^def'} per
+module: the research library has \textbf{778 theorems} and
+\textbf{343 definitions} across \textbf{26 content modules} (28 files
+including the \lean{Index} and \lean{Audit} modules, which contain
+\lean{#check}/\lean{#print axioms} lines rather than theorems;
+additionally 6 abbreviations).  The two modules this paper centres on
+contribute \lean{FrontDoor.lean} (859 lines, 45 theorems) and
+\lean{Directive17.lean} (853 lines, 41 theorems).  The formalisation leg
+has \textbf{45 theorems}, kernel-verifying Goldbach to $10000$ via a
+certificate checker whose soundness is proved
+(\lean{Dyas.checkFrom_sound}, \lean{Dyas.goldbach_up_to_10000});
+its \lean{status.json} records \lean{goldbach_conjecture_proved: false}.
+Counting by grep is crude --- it counts declaration lines, not proof
+difficulty, and most of the 778 are finite/algebraic lemmas in the
+wider programme (exact identities, coefficient dictionaries, finite
+Fourier kernels, falsification algebra for retired routes) --- but it is
+reproducible, and the claim index, not the count, is the auditable
+object.  We note for honesty that \lean{INDEX.md}'s headline count
+predates \lean{Directive17.lean}; the figures above are the current grep
+counts.
+
+Axiom audit: \lean{FrontDoor.lean} ends with 25 \lean{#print axioms}
+lines and \lean{Directive17.lean} with 20, covering every headline
+theorem named in this paper; \lean{Audit.lean} collects 317 further
+lines across the library.  Expected and observed output is, in each
+case, a subset of \lean{[propext, Classical.choice, Quot.sound]} ---
+standard axioms only, no \lean{sorryAx}.  (For example
+\lean{finite_shadow_values} depends on \lean{propext} alone; the
+formalisation leg's certificate checks depend on no axioms.)  A reader
+verifying the artifact should check three things: \lean{lake build}
+succeeds clean; the \lean{#print axioms} output contains no
+\lean{sorryAx} and no project axiom; and \lean{grep} finds no
+\lean{sorry}/\lean{admit}/\lean{native_decide} outside comments
+discussing their absence.  The repository is
+\url{https://github.com/williamtheconqueror48-art/dyas}; the public site
+is \url{https://dyas-one.vercel.app}.  No submission of this paper is
+made by its source; it is arXiv-ready in form only.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Rational proxies.}  $\kappa_0$, the twist value and the
+  provable bound enter as decimal rationals $0.20257$, $0.9152$,
+  $2.6406$.  Proxy arithmetic is proved; the analytic values (involving
+  $C_2$, $\ln2$, sieve constants) are not.  Theorems at the proxy
+  (\lean{EstimateAtProxy}, twist violation) are exact statements about
+  the proxies, and their analytic reading depends on the unformalised
+  identification of proxy with constant.
+\item \textbf{Eventual, not full.}  The chain concludes
+  \lean{GoldbachEventual}.  Full Goldbach additionally needs the finitely
+  many small cases, which are computation, not interface; and $\QG$ at an
+  abstract scale $W$ is quantitative only relative to that scale.  The
+  true $W(N)$ (with $\log^2N$ and the singular-series product) and the
+  existence of the cube-root choice at each $N$ are caller-supplied
+  inputs, not formalised facts about $W$.
+\item \textbf{Abstract countermodels.}  The Directive-17 countermodels
+  and LP countermodels are rational sequences/masses.  They prove that
+  no implication follows from decomposition plus stated bounds; they do
+  not prove that the corresponding analytic statements are false for
+  the primes, and several (e.g.\ $\mathrm{short}\equiv100$,
+  $\mathrm{tail}\equiv-100$) are arithmetically absurd by design ---
+  that absurdity is what isolates the logical content.
+\item \textbf{Analytic estimates are text-only.}  Spectral nature and
+  phases of $E$, main-term identification at $\kappa$, $\mu_4^+=o(1/M)$
+  with dyadic covering and mean location, FI(B) band evaluation,
+  $R\asymp W$, the Type-I ceiling and literal twist remainders, analytic
+  LP duality, the literal NEG-MOLL scale argument, and all
+  literature/compute claims (verification frontier, sampled
+  $\cL/W$ values, calculator primality bounds) are hypothesis fields,
+  labelled proxies, or text-only.  Core Lean without Mathlib cannot
+  carry them, and this paper does not pretend otherwise.
+\item \textbf{Interface equivalence is not analytic equivalence.}
+  \lean{Form4}$\iff$\lean{Form2} is repackaging; \lean{Form2} and
+  \lean{Form5} equivalences are modulo side inputs whose analytic
+  difficulty differs wildly; \lean{Form3} has no converse.  Anyone
+  citing ``five equivalent forms'' without the table in
+  \S\ref{sec:fiveforms} is mis-citing the artifact.
+\item \textbf{Counts are not depth.}  778 theorems measure breadth of
+  the audit programme, including retired routes formalised to record
+  why they fail.  The mathematically load-bearing content for the front
+  door is a small fraction of the library; Appendix~\ref{app:inventory}
+  identifies it.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+Lean~4 \cite{lean4} and its mathematical library Mathlib
+\cite{mathlib2020} are the usual substrate for formalised number
+theory; DYAS deliberately uses core Lean only (\S\ref{sec:design}), so
+Mathlib is cited as the road not taken and the natural substrate for any
+future analytic formalisation.  Large formalisation projects ---
+four-colour \cite{gonthier2008}, Kepler/Flyspeck \cite{hales2017} ---
+formalise \emph{proved} theorems; the present artifact differs in
+formalising the boundary of an open one, closer in spirit to
+statement-formalisation and ``formalised conjecture'' collections, but
+with implication and non-implication theorems between candidate
+hypotheses as the main content.  On the analytic side, the parity
+barrier and Type-I/II decomposition are standard
+\cite{friedlander-iwaniec2010,iwaniec-kowalski2004}; Chen
+\cite{chen1973} is the closest sieve result to binary Goldbach,
+Helfgott \cite{helfgott2013major,helfgott2013minor} settles the ternary
+problem, Hardy--Littlewood \cite{hardy-littlewood1923} supply the
+heuristic scale, and Oliveira e Silva--Herzog--Pardi
+\cite{oliveira-herzog-pardi2014} the verification frontier.  None of
+these is reproved or improved here; they are the labelled background
+against which the interface is defined.
+
+\section{Conclusion}
+
+The DYAS front door shows that a formalisation around an open problem
+can be simultaneously modest and useful: modest, because every analytic
+debt is an explicit hypothesis and the conclusion is eventual; useful,
+because the debt is priced --- MISS-SPEC is $\MIN$ relocated, NEG-MOLL
+at a fixed split is strictly more than $\MIN$ and each clause alone is
+incomparable with it, $\mu_4^+$ is strictly more exactly through window
+prescription, coefficient reweighting cannot beat its LP cap, and any
+route true at the twist value is dead.  If an analytic estimate ever
+closes the gap, \lean{Estimate} is the contract it must satisfy, and
+\lean{concrete_estimate_implies_goldbach} is the kernel-checked receipt
+that Goldbach (eventual, then full by finite check) follows.  Until
+then, the honest headline is the one the artifact prints on itself:
+Goldbach, $\MIN$ and separation are \textbf{not proved}.
+
+\appendix
+\section{Theorem inventory for the two central modules}
+\label{app:inventory}
+
+{\small\raggedright
+
+\lean{FrontDoor.lean} (namespace \lean{DyasFrontDoor}, 45 theorems),
+grouped: constants (\lean{constants_audit}); abstract identities
+(\lean{two_mul_G_eq_R_sub_L}, \lean{G_sub_S_eq_neg_L},
+\lean{separation_pointwise_iff}, \lean{separation_iff_min'},
+\lean{frontier_implies_margin}, \lean{liouville_le_iff'},
+\lean{estimate_pointwise}); concrete identities
+(\lean{concrete_identities}, \lean{concrete_eventual_identities});
+chain (\lean{estimate_implies_min}, \lean{min_implies_qg},
+\lean{qg_implies_goldbachEventual},
+\lean{estimate_implies_min_and_qg},
+\lean{concrete_estimate_implies_goldbach}, \lean{bl1_implies_qg},
+\lean{min_of_liouville_limit'}); five forms
+(\lean{form1_implies_min}, \lean{min_implies_form1},
+\lean{form2_implies_min}, \lean{form3_implies_min},
+\lean{form4_implies_min}, \lean{form4_iff_form2},
+\lean{form5_implies_min}, \lean{five_forms_sufficient},
+\lean{exists_margin_below}, \lean{min_implies_form2_of_main},
+\lean{min_implies_form5_of_R_bounds},
+\lean{min_iff_form5_of_R_bounds}); twist/profile
+(\lean{min_false_at_twist}, \lean{estimate_error_false_at_twist},
+\lean{twist_test}, \lean{typeI_profile_blind},
+\lean{method_class_cannot_prove'}); LP domination
+(\lean{coeffObjective_sub_L}, \lean{coeffObjective_ge_L},
+\lean{min_of_coeffObjective}, \lean{coeffObjective_eq_L_iff},
+\lean{coeff_necessity_cS}, \lean{coeff_necessity_cG},
+\lean{coeff_necessity_cO}, \lean{convex_combination_cap}); finite
+shadow (\lean{finite_shadow_values},
+\lean{verified_to_bound_not_universal'},
+\lean{averaged_not_pointwise'}).
+
+\lean{Directive17.lean} (namespace \lean{DyasDirective17}, 41 theorems),
+grouped: shapes (\lean{min_iff_exists_margin},
+\lean{missSpec_eq_directive15}, \lean{negMoll_iff_and},
+\lean{negMoll_short}, \lean{negMoll_tail}); MISS-SPEC
+(\lean{minAtMargin_of_missSpec}, \lean{missSpec_of_minAtMargin},
+\lean{missSpec_iff_minAtMargin}, \lean{missSpecExists_iff_min});
+NEG-MOLL implications (\lean{combined_of_negMoll},
+\lean{errorEstimate_mono}, \lean{minAtMargin_of_negMoll},
+\lean{min_of_negMoll}, \lean{combined_of_minAtMargin},
+\lean{combined_iff_minAtMargin},
+\lean{tailClause_of_min_of_short_lower}, plus rational helpers
+\lean{tail_bound_of_bounds}, \lean{le_neg_mul_of_le},
+\lean{neg_mul_le_of_le}, \lean{div_nonneg_of_nonneg}); countermodels
+(\lean{min_const_neg}, \lean{not_min_const_pos},
+\lean{errorEstimate_const}, \lean{not_errorEstimate_const},
+\lean{mainIdentified_const}, \lean{tail_alone_not_implies_min},
+\lean{short_alone_not_implies_min}, \lean{min_not_implies_short},
+\lean{min_not_implies_tail}, \lean{exists_nat_gt_rat},
+\lean{min_no_short_allowance}, \lean{negMoll_strictness_summary});
+$\mu_4^+$ (\lean{min_of_mu4Plus},
+\lean{min_not_implies_mu4Plus_prescribed},
+\lean{mu4Plus_singleton_of_min}, \lean{mu4Plus_strictness_summary});
+one- versus two-sided (\lean{posPart_pow4_le},
+\lean{sumPos4_le_sum_pow4}, \lean{mu4plus_le_mu4two},
+\lean{mu4plus_strictly_weaker}); lattice
+(\lean{strength_lattice_summary}).
+
+\par}
+
+\section{Reproduction checklist}
+\label{app:repro}
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \lean{cd research/lean \&\& lake build} and
+  \lean{cd formalisation \&\& lake build} succeed on
+  \lean{leanprover/lean4:v4.36.0} with no network dependencies.
+\item Build log \lean{#print axioms} output: every entry a subset of
+  \lean{[propext, Classical.choice, Quot.sound]}; no \lean{sorryAx}.
+\item \lean{grep -c '^theorem'} / \lean{grep -c '^def'} over
+  \lean{research/lean/DyasResearch/*.lean} sum to 778 / 343;
+  \lean{FrontDoor.lean} 45, \lean{Directive17.lean} 41.
+\item \lean{research/lean/INDEX.md}: every report/site claim mapped to
+  theorem, hypothesis, verified-to-bound, or text-only with reason.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

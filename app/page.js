@@ -22,8 +22,11 @@ const LEDGER = [
   ['BIL-MAIN, BIL-TAIL at fixed N', 'OPEN', 'The missing joint prime–complement cancellation.'],
   ['Fixed-constant POS: P ≥ p₀W, E ≤ e₀W, p₀ > e₀', 'FALSIFIED', 'Heuristically false: P/W, E/W ~ 0.4407·log log N, cancelling. p₀ = 0 quotable.'],
   ['Gaussian / Eisenstein / spectral-graph geometry as MIN mechanism', 'FALSIFIED', 'Twist-matched, blind, or erasive. Function-field geometry works; no transfer.'],
-  ['NEG-MOLL: signed λ negative moment, short mollifier + tail replacement', 'OPEN', 'Spectral route. Ratio 1 vs 1/4 needed; factor 14.04 from the sign. No Motohashi identity for λ.'],
-  ['μ₄⁺(f₀) = o(1/M), f = ℒ/W (one-sided fourth moment)', 'OPEN', 'Implication to MIN proved; two-sided form heuristically false by drift; Fejér majorants restate it.'],
+  ['Literal NEG-MOLL (per-piece s_r ≪ T_r^(2−δ) + tail)', 'FALSIFIED', 'RETIRED, Directive 17: insufficient and incomparable with MIN — a twist decomposition satisfies it while MIN fails. Do not rename.'],
+  ['Repaired NEG-MOLL*: joint short margin + one-sided tail', 'OPEN', 'Strictly stronger than MIN, not weaker: it forbids short/tail cancellation MISS-SPEC permits. Ratio 1 vs 1/4; factor 14.04; no Motohashi identity for λ.'],
+  ['MISS-SPEC ⇔ MIN (margin form)', 'CONDITIONAL', 'Modulo a fixed side-input package (exact assembly, main identification, unsmoothing). Meta-result scoped: MIN-implying, fixed side-input package — NOT “no weaker target”.'],
+  ['QG: G(N) ≥ c·W(N) for all large even N', 'OPEN', 'Logically weaker than MIN — the qualifier on every minimal-target claim. Attacking QG directly is not ruled out by Directive 17.'],
+  ['μ₄⁺(f₀) = o(1/M) ⟹ MIN, every c < C₂(1 − ln 2)', 'CONDITIONAL', 'Strongest formal asset: implication proved, statement OPEN. Signed four-point HL–Chowla (relative o(1/x)) + mean ⟹ MIN, conditional, stronger than Chowla+HL. Two-sided form heuristically false by drift.'],
   ['Friedlander–Iwaniec axiom (B) for the Goldbach sequence', 'OPEN', 'Calibration only. Literal G ~ C₂W alone would not give MIN — provable S bounds exceed prime mass.'],
   ['U³ statistic on rough complements distinguishes prime from twist', 'FALSIFIED', 'Computed vs twist and shuffle null: parity-blind, sparsity artefact. Closed.'],
   ['Estimate ⟹ MIN ⟹ QG ⟹ GoldbachEventual (Lean front door)', 'PROVED', 'The conditional chain, kernel-checked. Estimate is an explicit open hypothesis, never an axiom.'],
@@ -67,7 +70,7 @@ export default function Page() {
           </div>
 
           <p className="not-proved-line" role="note">
-            <strong>Goldbach is NOT proved.</strong> The minimum theorem below is open
+            <strong>Goldbach is NOT proved.</strong> MIN, QG and unconditional AVG-MAIN are not proved either. The minimum theorem below is open
             pointwise; the averaged version has the wrong quantifier; computation is a
             finite check. If this page ever says otherwise, a kernel-checked proof will be linked.
           </p>
@@ -77,7 +80,7 @@ export default function Page() {
       {/* ---------- Derivation ---------- */}
       <section className="board-section" id="derivation">
         <div className="board-inner">
-          <span className="kicker">The derivation · twelve boards</span>
+          <span className="kicker">The derivation · thirteen boards</span>
           <h2>From a pair of primes to one inequality —<br />and where every route stops.</h2>
           <Blackboard />
         </div>
@@ -106,8 +109,11 @@ export default function Page() {
             Sources: DYAS research reports, 13–14 December 2026 — rough-complement,
             Liouville-limit, minimum-theorem, parity-duality, bilinear-closure,
             Directive 05 (POS), Directive 12 (geometry), Directive 13 (AVG-MAIN),
-            Directive 15 (spectral reciprocity / NEG-MOLL), Directive 16
-            (μ₄⁺, FI calibration, U³ experiment, Lean front door).
+            Directive 15 (spectral reciprocity), Directive 16
+            (μ₄⁺, FI calibration, U³ experiment, Lean front door), Directive 17
+            (strength separation: literal NEG-MOLL retired, NEG-MOLL* strictly
+            stronger than MIN, MISS-SPEC ⇔ MIN modulo fixed side-input package;
+            QG weaker and open). Publication drafts in docs/papers/.
             Every claim in them is labelled; the labels above are theirs.
           </p>
         </div>
@@ -229,7 +235,7 @@ export default function Page() {
                 Certificate checking, plainly: one explicit pair (p, q) per n, verified
                 p + q = n and primality in the kernel, turns a program&rsquo;s say-so into
                 a kernel-checked fact <em>about the finite range</em> — and nothing beyond it.
-                Research Lean: 737 theorems and 335 definitions across 25 content
+                Research Lean: 778 theorems and 343 definitions across 26 content
                 modules (counted by grep '^theorem' / '^def' per module, Index/Audit
                 excluded), plus 45 theorems in the formalisation leg. It certifies exact
                 identities and implication chains on the board with analytic inputs as
